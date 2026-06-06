@@ -31,20 +31,20 @@ export function VerifyEmail() {
   }, [searchParams]);
 
   return (
-    <Card className="w-full max-w-md bg-white/95 backdrop-blur-xl shadow-2xl border-0 text-center">
+    <Card className="w-full max-w-md bg-card/95 backdrop-blur-xl shadow-2xl border-0 text-center">
       <CardHeader>
         <div className="flex justify-center mb-4">
           {status === "loading" && (
             <Loader2 className="h-16 w-16 animate-spin text-primary" />
           )}
           {status === "success" && (
-            <div className="rounded-full bg-emerald-100 p-3">
-              <CheckCircle className="h-12 w-12 text-emerald-600" />
+            <div className="rounded-full bg-emerald-500/20 p-3">
+              <CheckCircle className="h-12 w-12 text-emerald-400" />
             </div>
           )}
           {status === "error" && (
-            <div className="rounded-full bg-red-100 p-3">
-              <XCircle className="h-12 w-12 text-red-600" />
+            <div className="rounded-full bg-red-500/20 p-3">
+              <XCircle className="h-12 w-12 text-red-400" />
             </div>
           )}
         </div>

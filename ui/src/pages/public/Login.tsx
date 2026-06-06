@@ -50,7 +50,7 @@ export function Login() {
   };
 
   return (
-    <Card className="w-full max-w-md bg-white/95 backdrop-blur-xl shadow-2xl border-0">
+    <Card className="w-full max-w-md bg-card/95 backdrop-blur-xl shadow-2xl border-0">
       <CardHeader className="text-center pb-2">
         <div className="flex justify-center mb-4">
           <div className="rounded-2xl bg-primary p-3">

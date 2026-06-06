@@ -47,7 +47,7 @@ export function MyRentals() {
           <p className="text-muted-foreground">Browse books and rent your first one!</p>
         </div>
       ) : (
-        <Card className="border-0 bg-white shadow-sm">
+        <Card className="border-0 bg-card shadow-sm">
           <CardHeader>
             <CardTitle className="text-lg">Rental History</CardTitle>
           </CardHeader>

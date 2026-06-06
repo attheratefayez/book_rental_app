@@ -19,119 +19,124 @@ export function Landing() {
   };
 
   return (
-    <div>
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-hero-gradient pattern-books">
-        <div className="container relative z-10 flex flex-col items-center justify-center py-24 md:py-36 text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm text-white/80 backdrop-blur-sm mb-8">
-            <BookOpen className="h-4 w-4" /> Your next great read awaits
-          </div>
+    <div className="relative min-h-screen">
+      <div
+        className="fixed inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?q=80&w=1920')" }}
+      />
+      <div className="fixed inset-0 bg-gradient-to-b from-[#0a033a]/88 via-[#1a0d73]/82 to-[#0a033a]/90" />
 
-          <h1 className="text-4xl md:text-6xl font-bold text-white max-w-3xl leading-tight">
-            Discover, Rent,{" "}
-            <span className="text-accent">Read</span>
-          </h1>
-
-          <p className="mt-6 text-lg text-white/70 max-w-xl">
-            The modern book rental platform. Browse thousands of titles, rent your favorites, and return them when you're done.
-          </p>
-
-          <form onSubmit={handleSearch} className="mt-10 w-full max-w-lg">
-            <div className="relative">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-              <Input
-                placeholder="Search by title, author, or category..."
-                className="h-14 pl-12 pr-32 rounded-xl bg-white/95 border-0 text-base shadow-lg"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
-              <Button
-                type="submit"
-                size="lg"
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg"
-              >
-                Search
-              </Button>
+      <div className="relative z-10">
+        <section className="py-24 md:py-36">
+          <div className="container flex flex-col items-center justify-center text-center">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm text-white/80 backdrop-blur-sm mb-8">
+              <BookOpen className="h-4 w-4" /> Your next great read awaits
             </div>
-          </form>
 
-          <div className="mt-8 flex items-center gap-6 text-sm text-white/60">
-            <span>Popular: Dune, 1984, The Hobbit, Foundation</span>
-          </div>
-        </div>
-      </section>
+            <h1 className="text-4xl md:text-6xl font-bold text-white max-w-3xl leading-tight">
+              Discover, Rent,{" "}
+              <span className="text-accent">Read</span>
+            </h1>
 
-      {/* Features */}
-      <section className="py-20">
-        <div className="container">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-primary">Why BookRental?</h2>
-            <p className="mt-4 text-muted-foreground max-w-lg mx-auto">
-              A seamless rental experience for book lovers everywhere.
+            <p className="mt-6 text-lg text-white/70 max-w-xl">
+              The modern book rental platform. Browse thousands of titles, rent your favorites, and return them when you're done.
             </p>
+
+            <form onSubmit={handleSearch} className="mt-10 w-full max-w-lg">
+              <div className="relative">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                <Input
+                  placeholder="Search by title, author, or category..."
+                  className="h-14 pl-12 pr-32 rounded-xl bg-card/95 border-0 text-base shadow-lg"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
+                <Button
+                  type="submit"
+                  size="lg"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg"
+                >
+                  Search
+                </Button>
+              </div>
+            </form>
+
+            <div className="mt-8 flex items-center gap-6 text-sm text-white/60">
+              <span>Popular: Dune, 1984, The Hobbit, Foundation</span>
+            </div>
           </div>
+        </section>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            <Card className="border-0 shadow-lg bg-white">
-              <CardContent className="pt-8 text-center">
-                <div className="mx-auto w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-6">
-                  <Search className="h-7 w-7 text-primary" />
-                </div>
-                <h3 className="text-xl font-semibold mb-3">Browse & Discover</h3>
-                <p className="text-muted-foreground">
-                  Search by title, author, or category. Find your next favorite book in seconds.
-                </p>
-              </CardContent>
-            </Card>
+        <section className="py-20">
+          <div className="container">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl font-bold text-white">Why BookRental?</h2>
+              <p className="mt-4 text-white/60 max-w-lg mx-auto">
+                A seamless rental experience for book lovers everywhere.
+              </p>
+            </div>
 
-            <Card className="border-0 shadow-lg bg-white">
-              <CardContent className="pt-8 text-center">
-                <div className="mx-auto w-14 h-14 rounded-2xl bg-accent/20 flex items-center justify-center mb-6">
-                  <BookmarkCheck className="h-7 w-7 text-accent" />
-                </div>
-                <h3 className="text-xl font-semibold mb-3">Rent with Ease</h3>
-                <p className="text-muted-foreground">
-                  Rent books for 1 to 30 days. Track your rentals and due dates from your dashboard.
-                </p>
-              </CardContent>
-            </Card>
+            <div className="grid md:grid-cols-3 gap-8">
+              <Card className="border-0 shadow-lg bg-card/60 backdrop-blur-sm">
+                <CardContent className="pt-8 text-center">
+                  <div className="mx-auto w-14 h-14 rounded-2xl bg-primary/20 flex items-center justify-center mb-6">
+                    <Search className="h-7 w-7 text-primary" />
+                  </div>
+                  <h3 className="text-xl font-semibold mb-3 text-white">Browse & Discover</h3>
+                  <p className="text-white/60">
+                    Search by title, author, or category. Find your next favorite book in seconds.
+                  </p>
+                </CardContent>
+              </Card>
 
-            <Card className="border-0 shadow-lg bg-white">
-              <CardContent className="pt-8 text-center">
-                <div className="mx-auto w-14 h-14 rounded-2xl bg-emerald-100 flex items-center justify-center mb-6">
-                  <Shield className="h-7 w-7 text-emerald-600" />
-                </div>
-                <h3 className="text-xl font-semibold mb-3">Simple Returns</h3>
-                <p className="text-muted-foreground">
-                  Return books at any time. Our staff handles the rest. No late fees, no hassle.
-                </p>
-              </CardContent>
-            </Card>
+              <Card className="border-0 shadow-lg bg-card/60 backdrop-blur-sm">
+                <CardContent className="pt-8 text-center">
+                  <div className="mx-auto w-14 h-14 rounded-2xl bg-accent/20 flex items-center justify-center mb-6">
+                    <BookmarkCheck className="h-7 w-7 text-accent" />
+                  </div>
+                  <h3 className="text-xl font-semibold mb-3 text-white">Rent with Ease</h3>
+                  <p className="text-white/60">
+                    Rent books for 1 to 30 days. Track your rentals and due dates from your dashboard.
+                  </p>
+                </CardContent>
+              </Card>
+
+              <Card className="border-0 shadow-lg bg-card/60 backdrop-blur-sm">
+                <CardContent className="pt-8 text-center">
+                  <div className="mx-auto w-14 h-14 rounded-2xl bg-emerald-500/20 flex items-center justify-center mb-6">
+                    <Shield className="h-7 w-7 text-emerald-400" />
+                  </div>
+                  <h3 className="text-xl font-semibold mb-3 text-white">Simple Returns</h3>
+                  <p className="text-white/60">
+                    Return books at any time. Our staff handles the rest. No late fees, no hassle.
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* CTA */}
-      <section className="bg-hero-gradient-light pattern-dots py-20">
-        <div className="container text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">Ready to Start Reading?</h2>
-          <p className="text-white/70 mb-8 max-w-md mx-auto">
-            Join thousands of readers. Sign up for free and start renting books today.
-          </p>
-          <div className="flex items-center justify-center gap-4">
-            <Link to={ROUTES.SIGNUP}>
-              <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground shadow-lg">
-                Get Started <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
-            <Link to={ROUTES.BOOKS}>
-              <Button size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10">
-                Browse Books
-              </Button>
-            </Link>
+        <section className="py-20">
+          <div className="container text-center">
+            <h2 className="text-3xl font-bold text-white mb-4">Ready to Start Reading?</h2>
+            <p className="text-white/60 mb-8 max-w-md mx-auto">
+              Join thousands of readers. Sign up for free and start renting books today.
+            </p>
+            <div className="flex items-center justify-center gap-4">
+              <Link to={ROUTES.SIGNUP}>
+                <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground shadow-lg">
+                  Get Started <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </Link>
+              <Link to={ROUTES.BOOKS}>
+                <Button size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10">
+                  Browse Books
+                </Button>
+              </Link>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
   );
 }

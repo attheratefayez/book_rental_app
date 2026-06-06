@@ -45,7 +45,7 @@ export function BookCreate() {
         <ArrowLeft className="h-4 w-4 mr-2" /> Back to Books
       </Button>
 
-      <Card className="border-0 bg-white shadow-sm">
+      <Card className="border-0 bg-card shadow-sm">
         <CardHeader>
           <CardTitle className="text-xl">Add New Book</CardTitle>
         </CardHeader>

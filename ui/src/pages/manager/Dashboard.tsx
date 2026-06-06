@@ -35,10 +35,10 @@ export function ManagerDashboard() {
 
   const statCards = [
     { label: "Total Books", value: stats.books, icon: BookOpen, color: "bg-primary/10 text-primary" },
-    { label: "Total Rentals", value: stats.rentals, icon: ScrollText, color: "bg-blue-100 text-blue-600" },
-    { label: "Active Rentals", value: stats.active, icon: TrendingUp, color: "bg-emerald-100 text-emerald-600" },
-    { label: "Overdue", value: stats.overdue, icon: AlertCircle, color: "bg-red-100 text-red-600" },
-    { label: "Staff Members", value: stats.staff, icon: Users, color: "bg-purple-100 text-purple-600" },
+    { label: "Total Rentals", value: stats.rentals, icon: ScrollText, color: "bg-blue-500/20 text-blue-400" },
+    { label: "Active Rentals", value: stats.active, icon: TrendingUp, color: "bg-emerald-500/20 text-emerald-400" },
+    { label: "Overdue", value: stats.overdue, icon: AlertCircle, color: "bg-red-500/20 text-red-400" },
+    { label: "Staff Members", value: stats.staff, icon: Users, color: "bg-purple-500/20 text-purple-400" },
   ];
 
   return (
@@ -55,7 +55,7 @@ export function ManagerDashboard() {
         {statCards.map((stat) => {
           const Icon = stat.icon;
           return (
-            <Card key={stat.label} className="border-0 bg-white shadow-sm">
+            <Card key={stat.label} className="border-0 bg-card shadow-sm">
               <CardContent className="p-5 flex items-center gap-4">
                 <div className={`rounded-xl p-3 ${stat.color}`}>
                   <Icon className="h-5 w-5" />
@@ -71,7 +71,7 @@ export function ManagerDashboard() {
       </div>
 
       <div className="grid lg:grid-cols-2 gap-6">
-        <Card className="border-0 bg-white shadow-sm">
+        <Card className="border-0 bg-card shadow-sm">
           <CardHeader>
             <CardTitle className="text-lg">Recent Activity</CardTitle>
           </CardHeader>
@@ -82,7 +82,7 @@ export function ManagerDashboard() {
           </CardContent>
         </Card>
 
-        <Card className="border-0 bg-white shadow-sm">
+        <Card className="border-0 bg-card shadow-sm">
           <CardHeader>
             <CardTitle className="text-lg">System Health</CardTitle>
           </CardHeader>
@@ -95,7 +95,7 @@ export function ManagerDashboard() {
             ].map((svc) => (
               <div key={svc.label} className="flex items-center justify-between py-2 border-b last:border-0">
                 <span className="text-sm font-medium">{svc.label}</span>
-                <span className="flex items-center gap-1.5 text-sm text-emerald-600">
+                <span className="flex items-center gap-1.5 text-sm text-emerald-400">
                   <span className="h-2 w-2 rounded-full bg-emerald-500" />
                   {svc.status}
                 </span>

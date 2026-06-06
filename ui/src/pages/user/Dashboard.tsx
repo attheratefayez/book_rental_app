@@ -39,7 +39,7 @@ export function UserDashboard() {
       </div>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <Card className="border-0 bg-white shadow-sm">
+        <Card className="border-0 bg-card shadow-sm">
           <CardContent className="p-5 flex items-center gap-4">
             <div className="rounded-xl bg-primary/10 p-3">
               <BookOpen className="h-5 w-5 text-primary" />
@@ -51,10 +51,10 @@ export function UserDashboard() {
           </CardContent>
         </Card>
 
-        <Card className="border-0 bg-white shadow-sm">
+        <Card className="border-0 bg-card shadow-sm">
           <CardContent className="p-5 flex items-center gap-4">
-            <div className="rounded-xl bg-blue-100 p-3">
-              <Clock className="h-5 w-5 text-blue-600" />
+            <div className="rounded-xl bg-blue-500/20 p-3">
+              <Clock className="h-5 w-5 text-blue-400" />
             </div>
             <div>
               <p className="text-2xl font-bold">{activeRentals.length}</p>
@@ -63,10 +63,10 @@ export function UserDashboard() {
           </CardContent>
         </Card>
 
-        <Card className="border-0 bg-white shadow-sm">
+        <Card className="border-0 bg-card shadow-sm">
           <CardContent className="p-5 flex items-center gap-4">
-            <div className="rounded-xl bg-emerald-100 p-3">
-              <CheckCircle className="h-5 w-5 text-emerald-600" />
+            <div className="rounded-xl bg-emerald-500/20 p-3">
+              <CheckCircle className="h-5 w-5 text-emerald-400" />
             </div>
             <div>
               <p className="text-2xl font-bold">{rentals.filter((r) => r.status === "returned").length}</p>
@@ -75,10 +75,10 @@ export function UserDashboard() {
           </CardContent>
         </Card>
 
-        <Card className="border-0 bg-white shadow-sm">
+        <Card className="border-0 bg-card shadow-sm">
           <CardContent className="p-5 flex items-center gap-4">
-            <div className="rounded-xl bg-red-100 p-3">
-              <AlertCircle className="h-5 w-5 text-red-600" />
+            <div className="rounded-xl bg-red-500/20 p-3">
+              <AlertCircle className="h-5 w-5 text-red-400" />
             </div>
             <div>
               <p className="text-2xl font-bold">{overdueRentals.length}</p>
@@ -90,7 +90,7 @@ export function UserDashboard() {
 
       <div className="grid lg:grid-cols-2 gap-6">
         {activeRentals.length > 0 && (
-          <Card className="border-0 bg-white shadow-sm">
+          <Card className="border-0 bg-card shadow-sm">
             <CardHeader>
               <CardTitle className="text-lg">Active Rentals</CardTitle>
             </CardHeader>
@@ -112,7 +112,7 @@ export function UserDashboard() {
           </Card>
         )}
 
-        <Card className="border-0 bg-white shadow-sm">
+        <Card className="border-0 bg-card shadow-sm">
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle className="text-lg">Browse Books</CardTitle>
             <Link to={ROUTES.BOOKS}>

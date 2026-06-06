@@ -26,9 +26,9 @@ export function StaffDashboard() {
 
   const statCards = [
     { label: "Total Books", value: stats.books, icon: BookOpen, color: "bg-primary/10 text-primary" },
-    { label: "Total Rentals", value: stats.rentals, icon: ScrollText, color: "bg-blue-100 text-blue-600" },
-    { label: "Active Rentals", value: stats.active, icon: TrendingUp, color: "bg-emerald-100 text-emerald-600" },
-    { label: "Overdue", value: stats.overdue, icon: AlertCircle, color: "bg-red-100 text-red-600" },
+    { label: "Total Rentals", value: stats.rentals, icon: ScrollText, color: "bg-blue-500/20 text-blue-400" },
+    { label: "Active Rentals", value: stats.active, icon: TrendingUp, color: "bg-emerald-500/20 text-emerald-400" },
+    { label: "Overdue", value: stats.overdue, icon: AlertCircle, color: "bg-red-500/20 text-red-400" },
   ];
 
   return (
@@ -42,7 +42,7 @@ export function StaffDashboard() {
         {statCards.map((stat) => {
           const Icon = stat.icon;
           return (
-            <Card key={stat.label} className="border-0 bg-white shadow-sm">
+            <Card key={stat.label} className="border-0 bg-card shadow-sm">
               <CardContent className="p-5 flex items-center gap-4">
                 <div className={`rounded-xl p-3 ${stat.color}`}>
                   <Icon className="h-5 w-5" />
@@ -57,7 +57,7 @@ export function StaffDashboard() {
         })}
       </div>
 
-      <Card className="border-0 bg-white shadow-sm">
+      <Card className="border-0 bg-card shadow-sm">
         <CardHeader>
           <CardTitle className="text-lg">Quick Actions</CardTitle>
         </CardHeader>
@@ -68,12 +68,12 @@ export function StaffDashboard() {
             <p className="text-xs text-muted-foreground">Add, edit, or remove books from the catalog.</p>
           </div>
           <div className="p-4 rounded-lg bg-muted/50 hover:bg-muted transition-colors cursor-pointer">
-            <ScrollText className="h-6 w-6 text-blue-600 mb-2" />
+            <ScrollText className="h-6 w-6 text-blue-400 mb-2" />
             <p className="font-medium text-sm">Process Returns</p>
             <p className="text-xs text-muted-foreground">Mark returned books and update inventory.</p>
           </div>
           <div className="p-4 rounded-lg bg-muted/50 hover:bg-muted transition-colors cursor-pointer">
-            <AlertCircle className="h-6 w-6 text-red-600 mb-2" />
+            <AlertCircle className="h-6 w-6 text-red-400 mb-2" />
             <p className="font-medium text-sm">View Overdue</p>
             <p className="text-xs text-muted-foreground">Check overdue rentals and follow up.</p>
           </div>

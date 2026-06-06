@@ -19,7 +19,7 @@ export function AdminLayout() {
   const navigate = useNavigate();
 
   return (
-    <div className="flex h-screen overflow-hidden bg-admin-gradient">
+    <div className="flex h-screen overflow-hidden">
       <aside className="w-64 shrink-0 hidden md:block">
         <Sidebar items={sidebarItems} title="Admin Panel" />
       </aside>

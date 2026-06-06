@@ -78,7 +78,7 @@ export function BooksManage() {
         <Button type="submit" variant="secondary">Search</Button>
       </form>
 
-      <div className="rounded-lg border bg-white shadow-sm">
+      <div className="rounded-lg border bg-card shadow-sm">
         <Table>
           <TableHeader>
             <TableRow>

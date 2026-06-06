@@ -82,7 +82,7 @@ export function BookListPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {books.map((book) => (
               <Link key={book.id} to={`${ROUTES.BOOKS}/${book.id}`}>
-                <Card className="h-full hover:shadow-lg transition-shadow border-0 bg-white cursor-pointer">
+                <Card className="h-full hover:shadow-lg transition-shadow border-0 bg-card cursor-pointer">
                   <CardContent className="p-5">
                     <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
                       <BookOpen className="h-6 w-6 text-primary" />
@@ -104,7 +104,7 @@ export function BookListPage() {
                     <span className="flex items-center gap-1 text-muted-foreground">
                       <Users className="h-3.5 w-3.5" /> {book.available_copies} / {book.total_copies}
                     </span>
-                    <span className={book.available_copies > 0 ? "text-emerald-600 font-medium" : "text-red-500 font-medium"}>
+                    <span className={book.available_copies > 0 ? "text-emerald-400 font-medium" : "text-red-500 font-medium"}>
                       {book.available_copies > 0 ? "Available" : "Out of stock"}
                     </span>
                   </CardFooter>

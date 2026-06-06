@@ -83,14 +83,14 @@ export function BookDetailPage() {
                 <span className="flex items-center gap-1 text-muted-foreground">
                   <CheckCircle className="h-4 w-4" /> ISBN: {book.isbn}
                 </span>
-                <span className={book.available_copies > 0 ? "text-emerald-600 font-medium" : "text-red-500 font-medium"}>
+                <span className={book.available_copies > 0 ? "text-emerald-400 font-medium" : "text-red-500 font-medium"}>
                   {book.available_copies > 0 ? `${book.available_copies} of ${book.total_copies} available` : "Out of stock"}
                 </span>
               </div>
             </div>
           </div>
 
-          <Card className="border-0 bg-white shadow-sm">
+          <Card className="border-0 bg-card shadow-sm">
             <CardContent className="p-6">
               <h2 className="font-semibold text-lg mb-3">Description</h2>
               <p className="text-muted-foreground leading-relaxed">{book.description}</p>
@@ -99,7 +99,7 @@ export function BookDetailPage() {
         </div>
 
         <div>
-          <Card className="border-0 bg-white shadow-sm sticky top-24">
+          <Card className="border-0 bg-card shadow-sm sticky top-24">
             <CardContent className="p-6">
               <h3 className="font-semibold text-lg mb-4">Rent this Book</h3>
 
