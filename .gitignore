@@ -1,19 +1,25 @@
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
 .venv/
+databases/
 *.db
 
 # Node
 node_modules/
 dist/
+.vite/
 
-# Docker
-*.log
+# OS
+.DS_Store
+Thumbs.db
 
 # IDE
 .vscode/
 .idea/
+*.swp
+*.swo
 
 # Env
 .env
