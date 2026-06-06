@@ -19,14 +19,7 @@ export function Landing() {
   };
 
   return (
-    <div className="relative min-h-screen">
-      <div
-        className="fixed inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?q=80&w=1920')" }}
-      />
-      <div className="fixed inset-0 bg-gradient-to-b from-[#0a033a]/88 via-[#1a0d73]/82 to-[#0a033a]/90" />
-
-      <div className="relative z-10">
+    <div className="min-h-screen">
         <section className="py-24 md:py-36">
           <div className="container flex flex-col items-center justify-center text-center">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm text-white/80 backdrop-blur-sm mb-8">
@@ -70,44 +63,44 @@ export function Landing() {
         <section className="py-20">
           <div className="container">
             <div className="text-center mb-16">
-              <h2 className="text-3xl font-bold text-white">Why BookRental?</h2>
-              <p className="mt-4 text-white/60 max-w-lg mx-auto">
+              <h2 className="text-3xl font-bold text-foreground">Why BookRental?</h2>
+              <p className="mt-4 text-muted-foreground max-w-lg mx-auto">
                 A seamless rental experience for book lovers everywhere.
               </p>
             </div>
 
             <div className="grid md:grid-cols-3 gap-8">
-              <Card className="border-0 shadow-lg bg-card/60 backdrop-blur-sm">
+              <Card className="border border-border bg-card shadow-lg">
                 <CardContent className="pt-8 text-center">
                   <div className="mx-auto w-14 h-14 rounded-2xl bg-primary/20 flex items-center justify-center mb-6">
                     <Search className="h-7 w-7 text-primary" />
                   </div>
-                  <h3 className="text-xl font-semibold mb-3 text-white">Browse & Discover</h3>
-                  <p className="text-white/60">
+                  <h3 className="text-xl font-semibold mb-3 text-card-foreground">Browse & Discover</h3>
+                  <p className="text-muted-foreground">
                     Search by title, author, or category. Find your next favorite book in seconds.
                   </p>
                 </CardContent>
               </Card>
 
-              <Card className="border-0 shadow-lg bg-card/60 backdrop-blur-sm">
+              <Card className="border border-border bg-card shadow-lg">
                 <CardContent className="pt-8 text-center">
                   <div className="mx-auto w-14 h-14 rounded-2xl bg-accent/20 flex items-center justify-center mb-6">
                     <BookmarkCheck className="h-7 w-7 text-accent" />
                   </div>
-                  <h3 className="text-xl font-semibold mb-3 text-white">Rent with Ease</h3>
-                  <p className="text-white/60">
+                  <h3 className="text-xl font-semibold mb-3 text-card-foreground">Rent with Ease</h3>
+                  <p className="text-muted-foreground">
                     Rent books for 1 to 30 days. Track your rentals and due dates from your dashboard.
                   </p>
                 </CardContent>
               </Card>
 
-              <Card className="border-0 shadow-lg bg-card/60 backdrop-blur-sm">
+              <Card className="border border-border bg-card shadow-lg">
                 <CardContent className="pt-8 text-center">
                   <div className="mx-auto w-14 h-14 rounded-2xl bg-emerald-500/20 flex items-center justify-center mb-6">
                     <Shield className="h-7 w-7 text-emerald-400" />
                   </div>
-                  <h3 className="text-xl font-semibold mb-3 text-white">Simple Returns</h3>
-                  <p className="text-white/60">
+                  <h3 className="text-xl font-semibold mb-3 text-card-foreground">Simple Returns</h3>
+                  <p className="text-muted-foreground">
                     Return books at any time. Our staff handles the rest. No late fees, no hassle.
                   </p>
                 </CardContent>
@@ -136,7 +129,6 @@ export function Landing() {
             </div>
           </div>
         </section>
-      </div>
     </div>
   );
 }

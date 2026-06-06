@@ -34,7 +34,7 @@ export function PublicLayout() {
         <div className="container flex h-16 items-center justify-between">
           <Link to={ROUTES.HOME} className="flex items-center gap-2 font-bold text-xl">
             <BookOpen className="h-6 w-6 text-accent" />
-            <span className="text-primary">BookRental</span>
+            <span className="text-foreground">BookRental</span>
           </Link>
 
           <div className="hidden md:flex items-center gap-6">
