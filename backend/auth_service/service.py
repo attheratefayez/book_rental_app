@@ -21,12 +21,20 @@ def verify_password(plain_pwd: str, hashed_pwd: str) -> bool:
     return pwd_context.verify(plain_pwd, hashed_pwd)
 
 
-def create_access_token(user_id: str, role: str, is_verified: bool = False) -> str:
+def create_access_token(
+    user_id: str,
+    role: str,
+    email: str,
+    full_name: str,
+    is_verified: bool = False,
+) -> str:
     expire = datetime.now(timezone.utc) + timedelta(
         minutes=settings.jwt_access_expire_minutes
     )
     payload = {
         "sub": user_id,
+        "email": email,
+        "full_name": full_name,
         "role": role,
         "is_verified": is_verified,
         "exp": expire,
@@ -66,7 +74,7 @@ async def refresh_access_token(refresh_token: str):
             if not user:
                 raise ValueError("User not found")
 
-            new_access = create_access_token(user.id, user.role, user.is_verified)
+            new_access = create_access_token(user.id, user.role, user.email, user.full_name, user.is_verified)
             return new_access
     except Exception:
         raise ValueError("Invalid or expired refresh token")
@@ -118,10 +126,16 @@ async def authenticate_user(email: str, password: str):
         if not user.is_verified:
             raise ValueError("Email not yet verified.")
 
-        access_token = create_access_token(user.id, user.role, user.is_verified)
+        access_token = create_access_token(user.id, user.role, user.email, user.full_name, user.is_verified)
         refresh_token = create_refresh_token(user.id)
 
         return (access_token, refresh_token, user)
+
+
+async def get_user_by_id(user_id: str) -> User | None:
+    async with async_session_factory() as session:
+        result = await session.execute(select(User).where(User.id == user_id))
+        return result.scalar_one_or_none()
 
 
 async def verify_email(token: str):
