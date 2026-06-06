@@ -1,0 +1,113 @@
+import { createBrowserRouter, Navigate } from "react-router-dom";
+import { PublicLayout } from "@/components/layout/PublicLayout";
+import { AuthLayout } from "@/components/layout/AuthLayout";
+import { UserLayout } from "@/components/layout/UserLayout";
+import { StaffLayout } from "@/components/layout/StaffLayout";
+import { ManagerLayout } from "@/components/layout/ManagerLayout";
+import { AdminLayout } from "@/components/layout/AdminLayout";
+import { ProtectedRoute } from "@/components/shared/ProtectedRoute";
+import { ROUTES, ROLES } from "@/lib/constants";
+
+import { Landing } from "@/pages/public/Landing";
+import { Login } from "@/pages/public/Login";
+import { Signup } from "@/pages/public/Signup";
+import { VerifyEmail } from "@/pages/public/VerifyEmail";
+import { BookListPage } from "@/pages/public/BookListPage";
+import { BookDetailPage } from "@/pages/public/BookDetailPage";
+
+import { UserDashboard } from "@/pages/user/Dashboard";
+import { MyRentals } from "@/pages/user/MyRentals";
+
+import { StaffDashboard } from "@/pages/staff/Dashboard";
+import { BooksManage } from "@/pages/staff/BooksManage";
+import { BookCreate } from "@/pages/staff/BookCreate";
+import { BookEdit } from "@/pages/staff/BookEdit";
+import { RentalsManage } from "@/pages/staff/RentalsManage";
+
+import { ManagerDashboard } from "@/pages/manager/Dashboard";
+import { StaffManage } from "@/pages/manager/StaffManage";
+
+import { AdminDashboard } from "@/pages/admin/Dashboard";
+
+export const router = createBrowserRouter([
+  // Public routes
+  {
+    element: <PublicLayout />,
+    children: [
+      { path: ROUTES.HOME, element: <Landing /> },
+      { path: ROUTES.BOOKS, element: <BookListPage /> },
+      { path: ROUTES.BOOK_DETAIL, element: <BookDetailPage /> },
+    ],
+  },
+
+  // Auth routes (no sidebar, centered card layout)
+  {
+    element: <AuthLayout />,
+    children: [
+      { path: ROUTES.LOGIN, element: <Login /> },
+      { path: ROUTES.SIGNUP, element: <Signup /> },
+      { path: ROUTES.VERIFY_EMAIL, element: <VerifyEmail /> },
+    ],
+  },
+
+  // User routes
+  {
+    element: <ProtectedRoute allowedRoles={[ROLES.USER]} />,
+    children: [
+      {
+        element: <UserLayout />,
+        children: [
+          { path: ROUTES.USER_DASHBOARD, element: <UserDashboard /> },
+          { path: ROUTES.MY_RENTALS, element: <MyRentals /> },
+        ],
+      },
+    ],
+  },
+
+  // Staff routes (staff + manager can access)
+  {
+    element: <ProtectedRoute allowedRoles={[ROLES.STAFF, ROLES.MANAGER]} />,
+    children: [
+      {
+        element: <StaffLayout />,
+        children: [
+          { path: ROUTES.STAFF_DASHBOARD, element: <StaffDashboard /> },
+          { path: ROUTES.STAFF_BOOKS, element: <BooksManage /> },
+          { path: ROUTES.STAFF_BOOKS_NEW, element: <BookCreate /> },
+          { path: ROUTES.STAFF_BOOKS_EDIT, element: <BookEdit /> },
+          { path: ROUTES.STAFF_RENTALS, element: <RentalsManage /> },
+        ],
+      },
+    ],
+  },
+
+  // Manager-only routes
+  {
+    element: <ProtectedRoute allowedRoles={[ROLES.MANAGER]} />,
+    children: [
+      {
+        element: <ManagerLayout />,
+        children: [
+          { path: ROUTES.MANAGER_DASHBOARD, element: <ManagerDashboard /> },
+          { path: ROUTES.MANAGER_STAFF, element: <StaffManage /> },
+        ],
+      },
+    ],
+  },
+
+  // Admin routes (completely different)
+  {
+    element: <ProtectedRoute allowedRoles={[ROLES.ADMIN]} />,
+    children: [
+      {
+        element: <AdminLayout />,
+        children: [
+          { path: ROUTES.ADMIN, element: <AdminDashboard /> },
+        ],
+      },
+    ],
+  },
+
+  // Fallback
+  { path: "*", element: <Navigate to={ROUTES.HOME} replace /> },
+]);
