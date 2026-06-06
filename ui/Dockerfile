@@ -3,7 +3,10 @@ FROM node:20-alpine AS builder
 WORKDIR /app
 
 COPY package.json package-lock.json ./
-RUN npm config set fetch-retries 5 && npm config set fetch-timeout 60000 && npm install
+RUN --mount=type=cache,target=/root/.npm \
+    npm config set fetch-retries 5 && \
+    npm config set fetch-timeout 60000 && \
+    npm install --prefer-offline
 
 COPY tsconfig.json tsconfig.node.json vite.config.ts tailwind.config.ts postcss.config.js components.json index.html ./
 COPY public ./public
