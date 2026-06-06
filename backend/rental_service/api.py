@@ -3,6 +3,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from rental_service.schemas import RentalListResponse, RentalResponse, RentRequest
 from rental_service.service import (
     get_all_rentals,
+    get_book_title,
     get_overdue_rentals,
     get_user_rentals,
     rent_book,
@@ -21,6 +22,7 @@ async def rent_endpoint(body: RentRequest, user=Depends(get_current_user)):
     return RentalResponse(
         id=rental.id,
         book_id=rental.book_id,
+        book_title=await get_book_title(rental.book_id),
         status=rental.status,
         rented_at=rental.rented_at,
         due_at=rental.due_at,
@@ -35,6 +37,7 @@ async def return_endpoint(rental_id: str, user=Depends(require_role("staff"))):
     return RentalResponse(
         id=rental.id,
         book_id=rental.book_id,
+        book_title=await get_book_title(rental.book_id),
         status=rental.status,
         rented_at=rental.rented_at,
         due_at=rental.due_at,
@@ -45,14 +48,17 @@ async def return_endpoint(rental_id: str, user=Depends(require_role("staff"))):
 @router.get("/my", response_model=RentalListResponse)
 async def my_rentals_endpoint(user=Depends(get_current_user)):
     rentals = await get_user_rentals(user["id"])
-    items = [RentalResponse(
-        id=r.id,
-        book_id=r.book_id,
-        status=r.status,
-        rented_at=r.rented_at,
-        due_at=r.due_at,
-        returned_at=r.returned_at,
-    ) for r in rentals]
+    items = []
+    for r in rentals:
+        items.append(RentalResponse(
+            id=r.id,
+            book_id=r.book_id,
+            book_title=await get_book_title(r.book_id),
+            status=r.status,
+            rented_at=r.rented_at,
+            due_at=r.due_at,
+            returned_at=r.returned_at,
+        ))
     return RentalListResponse(items=items)
 
 
@@ -67,12 +73,15 @@ async def all_rentals_endpoint(
         rentals = await get_overdue_rentals()
     else:
         rentals = await get_all_rentals(status, user_id)
-    items = [RentalResponse(
-        id=r.id,
-        book_id=r.book_id,
-        status=r.status,
-        rented_at=r.rented_at,
-        due_at=r.due_at,
-        returned_at=r.returned_at,
-    ) for r in rentals]
+    items = []
+    for r in rentals:
+        items.append(RentalResponse(
+            id=r.id,
+            book_id=r.book_id,
+            book_title=await get_book_title(r.book_id),
+            status=r.status,
+            rented_at=r.rented_at,
+            due_at=r.due_at,
+            returned_at=r.returned_at,
+        ))
     return RentalListResponse(items=items)
