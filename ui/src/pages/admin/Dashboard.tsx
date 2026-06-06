@@ -52,10 +52,10 @@ export function AdminDashboard() {
   ];
 
   return (
-    <div className="text-white">
+    <div className="text-foreground">
       <div className="mb-8">
         <h1 className="text-2xl font-bold">Admin Overview</h1>
-        <p className="text-white/60 mt-1">System-wide monitoring and configuration panel.</p>
+        <p className="text-foreground/60 mt-1">System-wide monitoring and configuration panel.</p>
       </div>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
@@ -66,7 +66,7 @@ export function AdminDashboard() {
               <CardContent className="p-5">
                 <div className="flex items-start justify-between">
                   <div>
-                    <p className="text-sm text-white/60">{stat.label}</p>
+                    <p className="text-sm text-foreground/60">{stat.label}</p>
                     <p className="text-2xl font-bold mt-1">{stat.value}</p>
                   </div>
                   <div className="rounded-xl bg-accent/20 p-3">
@@ -81,12 +81,12 @@ export function AdminDashboard() {
                           ? "text-emerald-400"
                           : stat.changeType === "down"
                             ? "text-red-400"
-                            : "text-white/40"
+                            : "text-foreground/40"
                       }`}
                     >
                       {stat.change}
                     </span>
-                    <span className="text-xs text-white/40">vs last period</span>
+                    <span className="text-xs text-foreground/40">vs last period</span>
                   </div>
                 )}
               </CardContent>
@@ -98,7 +98,7 @@ export function AdminDashboard() {
       <div className="grid lg:grid-cols-2 gap-6 mb-8">
         <Card className="glass-card-dark border-0">
           <CardHeader>
-            <CardTitle className="text-white flex items-center gap-2 text-lg">
+            <CardTitle className="text-foreground flex items-center gap-2 text-lg">
               <Server className="h-5 w-5 text-accent" /> Service Status
             </CardTitle>
           </CardHeader>
@@ -114,10 +114,10 @@ export function AdminDashboard() {
                     ) : (
                       <AlertCircle className="h-4 w-4 text-red-400" />
                     )}
-                    <span className="text-sm font-medium text-white/90">{svc.name}</span>
+                    <span className="text-sm font-medium text-foreground/90">{svc.name}</span>
                   </div>
                   <div className="flex items-center gap-3 text-xs">
-                    <span className="text-white/40">{svc.latency}</span>
+                    <span className="text-foreground/40">{svc.latency}</span>
                     <Badge
                       variant={svc.status === "operational" ? "success" : "destructive"}
                       className="text-[10px] px-2 py-0"
@@ -133,7 +133,7 @@ export function AdminDashboard() {
 
         <Card className="glass-card-dark border-0">
           <CardHeader>
-            <CardTitle className="text-white flex items-center gap-2 text-lg">
+            <CardTitle className="text-foreground flex items-center gap-2 text-lg">
               <Clock className="h-5 w-5 text-accent" /> Recent Events
             </CardTitle>
           </CardHeader>
@@ -143,9 +143,9 @@ export function AdminDashboard() {
                 <div key={i} className="flex gap-3 pb-4 border-b border-white/5 last:border-0 last:pb-0">
                   <div className="h-2 w-2 rounded-full bg-accent mt-2 shrink-0" />
                   <div>
-                    <p className="text-sm font-medium text-white/90">{evt.event}</p>
-                    <p className="text-xs text-white/50 mt-0.5">{evt.detail}</p>
-                    <p className="text-[10px] text-white/30 mt-1">{evt.time}</p>
+                    <p className="text-sm font-medium text-foreground/90">{evt.event}</p>
+                    <p className="text-xs text-foreground/50 mt-0.5">{evt.detail}</p>
+                    <p className="text-[10px] text-foreground/30 mt-1">{evt.time}</p>
                   </div>
                 </div>
               ))}
@@ -159,17 +159,17 @@ export function AdminDashboard() {
           <CardContent className="p-5">
             <div className="flex items-center gap-3 mb-3">
               <Database className="h-5 w-5 text-accent" />
-              <h3 className="text-sm font-semibold text-white">Database</h3>
+              <h3 className="text-sm font-semibold text-foreground">Database</h3>
             </div>
             <div className="space-y-2 text-sm">
-              <div className="flex justify-between text-white/60">
-                <span>Connections</span><span className="text-white">4</span>
+              <div className="flex justify-between text-foreground/60">
+                <span>Connections</span><span className="text-foreground">4</span>
               </div>
-              <div className="flex justify-between text-white/60">
-                <span>Size</span><span className="text-white">2.3 MB</span>
+              <div className="flex justify-between text-foreground/60">
+                <span>Size</span><span className="text-foreground">2.3 MB</span>
               </div>
-              <div className="flex justify-between text-white/60">
-                <span>Queries/sec</span><span className="text-white">12</span>
+              <div className="flex justify-between text-foreground/60">
+                <span>Queries/sec</span><span className="text-foreground">12</span>
               </div>
             </div>
           </CardContent>
@@ -179,17 +179,17 @@ export function AdminDashboard() {
           <CardContent className="p-5">
             <div className="flex items-center gap-3 mb-3">
               <Users className="h-5 w-5 text-accent" />
-              <h3 className="text-sm font-semibold text-white">User Stats</h3>
+              <h3 className="text-sm font-semibold text-foreground">User Stats</h3>
             </div>
             <div className="space-y-2 text-sm">
-              <div className="flex justify-between text-white/60">
-                <span>Users</span><span className="text-white">1,284</span>
+              <div className="flex justify-between text-foreground/60">
+                <span>Users</span><span className="text-foreground">1,284</span>
               </div>
-              <div className="flex justify-between text-white/60">
-                <span>Staff</span><span className="text-white">8</span>
+              <div className="flex justify-between text-foreground/60">
+                <span>Staff</span><span className="text-foreground">8</span>
               </div>
-              <div className="flex justify-between text-white/60">
-                <span>Managers</span><span className="text-white">2</span>
+              <div className="flex justify-between text-foreground/60">
+                <span>Managers</span><span className="text-foreground">2</span>
               </div>
             </div>
           </CardContent>
@@ -199,17 +199,17 @@ export function AdminDashboard() {
           <CardContent className="p-5">
             <div className="flex items-center gap-3 mb-3">
               <Activity className="h-5 w-5 text-accent" />
-              <h3 className="text-sm font-semibold text-white">Performance</h3>
+              <h3 className="text-sm font-semibold text-foreground">Performance</h3>
             </div>
             <div className="space-y-2 text-sm">
-              <div className="flex justify-between text-white/60">
-                <span>Avg Response</span><span className="text-white">45ms</span>
+              <div className="flex justify-between text-foreground/60">
+                <span>Avg Response</span><span className="text-foreground">45ms</span>
               </div>
-              <div className="flex justify-between text-white/60">
-                <span>P95 Latency</span><span className="text-white">120ms</span>
+              <div className="flex justify-between text-foreground/60">
+                <span>P95 Latency</span><span className="text-foreground">120ms</span>
               </div>
-              <div className="flex justify-between text-white/60">
-                <span>Error Rate</span><span className="text-white">0.02%</span>
+              <div className="flex justify-between text-foreground/60">
+                <span>Error Rate</span><span className="text-foreground">0.02%</span>
               </div>
             </div>
           </CardContent>

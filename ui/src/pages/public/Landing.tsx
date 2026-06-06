@@ -28,16 +28,16 @@ export function Landing() {
       <div className="relative z-10">
         <section className="py-24 md:py-36">
           <div className="container flex flex-col items-center justify-center text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm text-white/80 backdrop-blur-sm mb-8">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm text-foreground/80 backdrop-blur-sm mb-8">
               <BookOpen className="h-4 w-4" /> Your next great read awaits
             </div>
 
-            <h1 className="text-4xl md:text-6xl font-bold text-white max-w-3xl leading-tight">
+            <h1 className="text-4xl md:text-6xl font-bold text-foreground max-w-3xl leading-tight">
               Discover, Rent,{" "}
               <span className="text-accent">Read</span>
             </h1>
 
-            <p className="mt-6 text-lg text-white/70 max-w-xl">
+            <p className="mt-6 text-lg text-foreground/70 max-w-xl">
               The modern book rental platform. Browse thousands of titles, rent your favorites, and return them when you're done.
             </p>
 
@@ -60,7 +60,7 @@ export function Landing() {
               </div>
             </form>
 
-            <div className="mt-8 flex items-center gap-6 text-sm text-white/60">
+            <div className="mt-8 flex items-center gap-6 text-sm text-foreground/60">
               <span>Popular: Dune, 1984, The Hobbit, Foundation</span>
             </div>
           </div>
@@ -117,8 +117,8 @@ export function Landing() {
 
         <section className="py-20">
           <div className="container text-center">
-            <h2 className="text-3xl font-bold text-white mb-4">Ready to Start Reading?</h2>
-            <p className="text-white/60 mb-8 max-w-md mx-auto">
+            <h2 className="text-3xl font-bold text-foreground mb-4">Ready to Start Reading?</h2>
+            <p className="text-foreground/60 mb-8 max-w-md mx-auto">
               Join thousands of readers. Sign up for free and start renting books today.
             </p>
             <div className="flex items-center justify-center gap-4">
@@ -128,7 +128,7 @@ export function Landing() {
                 </Button>
               </Link>
               <Link to={ROUTES.BOOKS}>
-                <Button size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10">
+                <Button size="lg" variant="outline" className="border-white/30 text-foreground hover:bg-white/10">
                   Browse Books
                 </Button>
               </Link>

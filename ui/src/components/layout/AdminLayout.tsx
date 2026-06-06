@@ -27,7 +27,7 @@ export function AdminLayout() {
       <div className="flex flex-1 flex-col overflow-hidden bg-black/20 backdrop-blur-sm">
         <header className="flex h-16 items-center justify-between border-b border-white/10 bg-black/30 px-6 backdrop-blur-md">
           <div className="flex items-center gap-3">
-            <h1 className="text-lg font-semibold text-white">Admin Panel</h1>
+            <h1 className="text-lg font-semibold text-foreground">Admin Panel</h1>
             <Badge variant="default" className="bg-accent text-accent-foreground text-xs border-0">
               <Shield className="h-3 w-3 mr-1" /> Admin
             </Badge>

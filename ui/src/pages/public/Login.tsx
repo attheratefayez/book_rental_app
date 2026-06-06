@@ -54,7 +54,7 @@ export function Login() {
       <CardHeader className="text-center pb-2">
         <div className="flex justify-center mb-4">
           <div className="rounded-2xl bg-primary p-3">
-            <BookOpen className="h-8 w-8 text-white" />
+            <BookOpen className="h-8 w-8 text-foreground" />
           </div>
         </div>
         <CardTitle className="text-2xl font-bold">Welcome back</CardTitle>
