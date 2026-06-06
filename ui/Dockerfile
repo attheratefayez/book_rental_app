@@ -3,7 +3,7 @@ FROM node:20-alpine AS builder
 WORKDIR /app
 
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm install
 
 COPY tsconfig.json tsconfig.node.json vite.config.ts tailwind.config.ts postcss.config.js components.json index.html ./
 COPY public ./public
