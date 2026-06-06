@@ -27,7 +27,7 @@ export function Login() {
     try {
       const tokens = await login({ email, password });
 
-      // Decode JWT to get user info (the backend should also have a /auth/me endpoint)
+      // Decode JWT to get user info
       const payload = JSON.parse(atob(tokens.access_token.split(".")[1]));
       const user = {
         id: payload.sub || payload.user_id,

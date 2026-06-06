@@ -15,3 +15,8 @@ export async function verifyEmail(data: VerifyEmailRequest): Promise<{ message: 
   const res = await apiClient.post("/auth/verify_email", data);
   return res.data;
 }
+
+export async function getProfile(): Promise<User> {
+  const res = await apiClient.get("/auth/me");
+  return res.data;
+}

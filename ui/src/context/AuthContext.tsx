@@ -2,6 +2,7 @@ import { createContext, useContext, useReducer, useEffect, type ReactNode } from
 import type { AuthState, User, Tokens } from "@/types/auth";
 import { setTokens, clearTokens, setLogoutHandler } from "@/api/client";
 import apiClient from "@/api/client";
+import { getProfile } from "@/api/auth";
 
 type AuthAction =
   | { type: "LOGIN_SUCCESS"; payload: { user: User; tokens: Tokens } }
@@ -76,10 +77,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const tokens = res.data as Tokens;
         setTokens(tokens.access_token, tokens.refresh_token);
         localStorage.setItem("refresh_token", tokens.refresh_token);
-        return apiClient.get("/auth/me");
+        return getProfile();
       })
-      .then((res) => {
-        const user = res.data as User;
+      .then((user) => {
         dispatch({ type: "SET_USER", payload: user });
       })
       .catch(() => {
