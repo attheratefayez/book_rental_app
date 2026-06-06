@@ -19,7 +19,13 @@ export function Landing() {
   };
 
   return (
-    <div className="min-h-screen">
+    <div className="relative min-h-screen">
+      <div
+        className="fixed inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?q=80&w=1920')" }}
+      />
+      <div className="fixed inset-0 bg-gradient-to-b from-[#0a0a0a]/92 via-[#141414]/90 to-[#0a0a0a]/95" />
+      <div className="relative z-10">
         <section className="py-24 md:py-36">
           <div className="container flex flex-col items-center justify-center text-center">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm text-white/80 backdrop-blur-sm mb-8">
@@ -129,6 +135,7 @@ export function Landing() {
             </div>
           </div>
         </section>
+      </div>
     </div>
   );
 }
