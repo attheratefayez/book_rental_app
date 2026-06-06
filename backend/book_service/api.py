@@ -1,0 +1,119 @@
+from fastapi import APIRouter, Depends, HTTPException, status
+
+from book_service.schemas import (
+    BookCreate,
+    BookListResponse,
+    BookResponse,
+    BookUpdate,
+)
+from book_service.service import (
+    create_book,
+    delete_book,
+    get_book,
+    get_book_categories,
+    list_books,
+    update_book,
+)
+from shared.auth import get_current_user, require_role
+
+router = APIRouter(prefix="/books", tags=["books"])
+
+
+@router.get("", response_model=BookListResponse)
+async def list_books_endpoint(
+    search: str | None = None,
+    author: str | None = None,
+    category: str | None = None,
+    available: bool | None = None,
+    page: int = 1,
+    per_page: int = 20,
+):
+    books, total = await list_books(search, author, category, available, page, per_page)
+
+    items = []
+    for book in books:
+        cats = await get_book_categories(book.id)
+        items.append(
+            BookResponse(
+                id=book.id,
+                title=book.title,
+                author=book.author,
+                isbn=book.isbn,
+                description=book.description,
+                total_copies=book.total_copies,
+                available_copies=book.available_copies,
+                categories=cats,
+                created_at=book.created_at,
+                updated_at=book.updated_at,
+            )
+        )
+
+    return BookListResponse(items=items, total=total, page=page, per_page=per_page)
+
+
+@router.get("/{book_id}", response_model=BookResponse)
+async def get_book_endpoint(book_id: str):
+    book = await get_book(book_id)
+    if not book:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Book not found")
+    cats = await get_book_categories(book.id)
+    return BookResponse(
+        id=book.id,
+        title=book.title,
+        author=book.author,
+        isbn=book.isbn,
+        description=book.description,
+        total_copies=book.total_copies,
+        available_copies=book.available_copies,
+        categories=cats,
+        created_at=book.created_at,
+        updated_at=book.updated_at,
+    )
+
+
+@router.post("", response_model=BookResponse, status_code=status.HTTP_201_CREATED)
+async def create_book_endpoint(body: BookCreate, user=Depends(require_role("staff"))):
+    book = await create_book(body.model_dump(), user_id=user["id"])
+    cats = await get_book_categories(book.id)
+    return BookResponse(
+        id=book.id,
+        title=book.title,
+        author=book.author,
+        isbn=book.isbn,
+        description=book.description,
+        total_copies=book.total_copies,
+        available_copies=book.available_copies,
+        categories=cats,
+        created_at=book.created_at,
+        updated_at=book.updated_at,
+    )
+
+
+@router.put("/{book_id}", response_model=BookResponse)
+async def update_book_endpoint(
+    book_id: str, body: BookUpdate, user=Depends(require_role("staff"))
+):
+    book = await update_book(book_id, body.model_dump(exclude_unset=True))
+    if not book:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Book not found")
+    cats = await get_book_categories(book.id)
+    return BookResponse(
+        id=book.id,
+        title=book.title,
+        author=book.author,
+        isbn=book.isbn,
+        description=book.description,
+        total_copies=book.total_copies,
+        available_copies=book.available_copies,
+        categories=cats,
+        created_at=book.created_at,
+        updated_at=book.updated_at,
+    )
+
+
+@router.delete("/{book_id}")
+async def delete_book_endpoint(book_id: str, user=Depends(require_role("staff"))):
+    deleted = await delete_book(book_id)
+    if not deleted:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Book not found")
+    return {"message": "Book deleted"}
