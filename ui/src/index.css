@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 96%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 248 90% 20%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 40 30% 92%;
+    --secondary-foreground: 248 90% 20%;
+    --muted: 40 20% 90%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 38 92% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 40 15% 85%;
+    --input: 40 15% 85%;
+    --ring: 248 90% 20%;
+    --radius: 0.75rem;
+
+    --sidebar-background: 248 90% 12%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 38 92% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 248 90% 18%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border: 248 50% 20%;
+    --sidebar-ring: 38 92% 50%;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 5.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 5.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 248 60% 50%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 38 92% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 248 60% 50%;
+
+    --sidebar-background: 240 10% 3.9%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 38 92% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 5% 10%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 38 92% 50%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Inter", system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .bg-hero-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(248 90% 12%) 0%,
+      hsl(248 80% 25%) 40%,
+      hsl(38 92% 50%) 100%
+    );
+  }
+
+  .bg-hero-gradient-light {
+    background: linear-gradient(
+      135deg,
+      hsl(248 90% 12%) 0%,
+      hsl(248 60% 35%) 50%,
+      hsl(38 70% 45%) 100%
+    );
+  }
+
+  .bg-auth-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(248 90% 12%) 0%,
+      hsl(248 60% 25%) 50%,
+      hsl(240 10% 3.9%) 100%
+    );
+  }
+
+  .bg-admin-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(240 10% 3.9%) 0%,
+      hsl(248 90% 12%) 50%,
+      hsl(240 10% 5.9%) 100%
+    );
+  }
+
+  .pattern-dots {
+    background-image: radial-gradient(
+      hsl(0 0% 100% / 0.1) 1px,
+      transparent 1px
+    );
+    background-size: 24px 24px;
+  }
+
+  .pattern-books {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M20 10h40v60H20z'/%3E%3Cpath d='M25 15h30v50H25z'/%3E%3Crect x='28' y='20' width='24' height='2'/%3E%3Crect x='28' y='25' width='18' height='2'/%3E%3Crect x='28' y='30' width='20' height='2'/%3E%3Crect x='28' y='35' width='14' height='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .pattern-admin {
+    background-image: radial-gradient(
+      hsl(38 92% 50% / 0.08) 1px,
+      transparent 1px
+    );
+    background-size: 20px 20px;
+  }
+
+  .glass-card {
+    @apply bg-white/10 backdrop-blur-xl border border-white/10 shadow-xl;
+  }
+
+  .glass-card-dark {
+    @apply bg-black/30 backdrop-blur-xl border border-white/5 shadow-xl;
+  }
+}

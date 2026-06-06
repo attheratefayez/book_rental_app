@@ -1,0 +1,45 @@
+export const ROLES = {
+  USER: "user",
+  STAFF: "staff",
+  MANAGER: "manager",
+  ADMIN: "admin",
+} as const;
+
+export type Role = (typeof ROLES)[keyof typeof ROLES];
+
+export const ROUTES = {
+  // Public
+  HOME: "/",
+  LOGIN: "/login",
+  SIGNUP: "/signup",
+  VERIFY_EMAIL: "/verify-email",
+  BOOKS: "/books",
+  BOOK_DETAIL: "/books/:id",
+
+  // User
+  USER_DASHBOARD: "/dashboard",
+  MY_RENTALS: "/rentals",
+
+  // Staff
+  STAFF_DASHBOARD: "/staff/dashboard",
+  STAFF_BOOKS: "/staff/books",
+  STAFF_BOOKS_NEW: "/staff/books/new",
+  STAFF_BOOKS_EDIT: "/staff/books/:id/edit",
+  STAFF_RENTALS: "/staff/rentals",
+
+  // Manager
+  MANAGER_DASHBOARD: "/manager/dashboard",
+  MANAGER_STAFF: "/manager/staff",
+
+  // Admin
+  ADMIN: "/admin",
+} as const;
+
+export const ROLE_REDIRECTS: Record<string, string> = {
+  [ROLES.USER]: ROUTES.USER_DASHBOARD,
+  [ROLES.STAFF]: ROUTES.STAFF_DASHBOARD,
+  [ROLES.MANAGER]: ROUTES.MANAGER_DASHBOARD,
+  [ROLES.ADMIN]: ROUTES.ADMIN,
+};
+
+export const API_BASE = "/api";
