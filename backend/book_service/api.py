@@ -89,7 +89,10 @@ async def get_book_endpoint(book_id: str):
 
 @router.post("", response_model=BookResponse, status_code=status.HTTP_201_CREATED)
 async def create_book_endpoint(body: BookCreate, user=Depends(require_role("staff"))):
-    book = await create_book(body.model_dump(), user_id=user["id"])
+    try:
+        book = await create_book(body.model_dump(), user_id=user["id"])
+    except ValueError as e:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
     cats = await get_book_categories(book.id)
     return BookResponse(
         id=book.id,
@@ -131,7 +134,7 @@ async def update_book_endpoint(
 
 @router.delete("/{book_id}")
 async def delete_book_endpoint(book_id: str, user=Depends(require_role("staff"))):
-    deleted = await delete_book(book_id)
-    if not deleted:
+    title = await delete_book(book_id)
+    if title is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Book not found")
-    return {"message": "Book deleted"}
+    return {"message": f"{title} deleted"}

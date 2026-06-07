@@ -1,4 +1,5 @@
 from sqlalchemy import func, or_, select
+from sqlalchemy.exc import IntegrityError
 
 from shared.config import settings
 from shared.database import create_async_session_factory, create_engine
@@ -65,6 +66,13 @@ async def get_book_categories(book_id: str) -> list[str]:
 async def create_book(data: dict, user_id: str):
     async with async_session_factory() as session:
         category_names = data.pop("categories", [])
+
+        isbn = data.get("isbn")
+        if isbn:
+            dup = await session.execute(select(Book).where(Book.isbn == isbn, Book.is_active == True))
+            if dup.scalar_one_or_none():
+                raise ValueError(f"A book with ISBN '{isbn}' already exists.")
+
         book = Book(
             **data,
             available_copies=data["total_copies"],
@@ -123,12 +131,13 @@ async def update_book(book_id: str, data: dict):
         return book
 
 
-async def delete_book(book_id: str) -> bool:
+async def delete_book(book_id: str) -> str | None:
     async with async_session_factory() as session:
         result = await session.execute(select(Book).where(Book.id == book_id))
         book = result.scalar_one_or_none()
         if not book:
-            return False
+            return None
+        title = book.title
         book.is_active = False
         await session.commit()
-        return True
+        return title
