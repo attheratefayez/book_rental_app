@@ -24,6 +24,7 @@ services:
     volumes:
       - ./backend:/app
       - backend_databases:/app/databases
+      - backend_uploads:/app/uploads
     environment:
       - REDIS_URL=redis://redis:6379/0
       - JWT_SECRET_KEY=${JWT_SECRET_KEY:-change_me_in_production}
@@ -52,3 +53,4 @@ services:
 volumes:
   redis_data:
   backend_databases:
+  backend_uploads:

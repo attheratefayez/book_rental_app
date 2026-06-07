@@ -10,8 +10,22 @@ from rental_service.service import (
     return_book,
 )
 from shared.auth import get_current_user, require_role
+from shared.config import settings
+from shared.database import BookRentalModelBase, create_engine
 
 router = APIRouter(prefix="/rentals", tags=["rentals"])
+
+
+async def init_db():
+    from rental_service.models import Rental
+    engine = create_engine(str(settings.rentals_db_path))
+    async with engine.begin() as conn:
+        await conn.exec_driver_sql("PRAGMA journal_mode=WAL")
+        await conn.exec_driver_sql("PRAGMA foreign_keys=ON")
+        await conn.run_sync(lambda sync_conn: BookRentalModelBase.metadata.create_all(
+            sync_conn, tables=[Rental.__table__], checkfirst=True
+        ))
+    await engine.dispose()
 
 
 @router.post("", response_model=RentalResponse, status_code=status.HTTP_201_CREATED)

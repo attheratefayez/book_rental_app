@@ -15,8 +15,22 @@ from book_service.service import (
     update_book,
 )
 from shared.auth import get_current_user, require_role
+from shared.config import settings
+from shared.database import BookRentalModelBase, create_engine
 
 router = APIRouter(prefix="/books", tags=["books"])
+
+
+async def init_db():
+    from book_service.models import Book, BookCategory, Category
+    engine = create_engine(str(settings.books_db_path))
+    async with engine.begin() as conn:
+        await conn.exec_driver_sql("PRAGMA journal_mode=WAL")
+        await conn.exec_driver_sql("PRAGMA foreign_keys=ON")
+        await conn.run_sync(lambda sync_conn: BookRentalModelBase.metadata.create_all(
+            sync_conn, tables=[Book.__table__, Category.__table__, BookCategory.__table__], checkfirst=True
+        ))
+    await engine.dispose()
 
 
 @router.get("", response_model=BookListResponse)
