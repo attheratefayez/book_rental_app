@@ -13,7 +13,9 @@ class User(BookRentalModelBase):
     full_name = Column(String(100), nullable=False)
     role = Column(String(20), nullable=False, default="user")  # user | staff | manager
     is_verified = Column(Boolean, default=False)
+    is_deleted = Column(Boolean, default=False)
     managed_by = Column(Text, ForeignKey("users.id"), nullable=True)
+    avatar_url = Column(Text, nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     updated_at = Column(DateTime(timezone=True), onupdate=func.now())
 

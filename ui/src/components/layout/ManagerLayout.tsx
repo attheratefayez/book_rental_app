@@ -1,5 +1,5 @@
 import { Outlet, useNavigate } from "react-router-dom";
-import { LayoutDashboard, BookOpen, ScrollText, Users, LogOut, User, Crown } from "lucide-react";
+import { LayoutDashboard, BookOpen, ScrollText, Users, LogOut, User, Crown, UserCircle, UserCog } from "lucide-react";
 import { Sidebar } from "./Sidebar";
 import { useAuth } from "@/context/AuthContext";
 import { ROUTES } from "@/lib/constants";
@@ -16,9 +16,11 @@ import {
 
 const sidebarItems = [
   { label: "Dashboard", href: ROUTES.MANAGER_DASHBOARD, icon: LayoutDashboard },
-  { label: "Books", href: ROUTES.STAFF_BOOKS, icon: BookOpen },
-  { label: "Rentals", href: ROUTES.STAFF_RENTALS, icon: ScrollText },
+  { label: "Books", href: ROUTES.MANAGER_BOOKS, icon: BookOpen },
+  { label: "Rentals", href: ROUTES.MANAGER_RENTALS, icon: ScrollText },
   { label: "Staff", href: ROUTES.MANAGER_STAFF, icon: Users },
+  { label: "Users", href: ROUTES.MANAGER_USERS, icon: UserCog },
+  { label: "Profile", href: ROUTES.MANAGER_PROFILE, icon: UserCircle },
 ];
 
 export function ManagerLayout() {
@@ -56,7 +58,7 @@ export function ManagerLayout() {
                 {state.user?.email}
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuItem>
+              <DropdownMenuItem onClick={() => navigate(ROUTES.MANAGER_PROFILE)}>
                 <User className="h-4 w-4 mr-2" /> Profile
               </DropdownMenuItem>
               <DropdownMenuSeparator />

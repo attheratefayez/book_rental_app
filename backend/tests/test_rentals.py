@@ -1,3 +1,4 @@
+import uuid
 import pytest
 
 
@@ -9,6 +10,26 @@ async def rental_client():
     transport = ASGITransport(app=app)
     async with AsyncClient(transport=transport, base_url="http://test") as client:
         yield client
+
+
+@pytest.fixture(autouse=True)
+async def seed_book():
+    from book_service.models import Book
+    from book_service import service as book_service_module
+
+    async with book_service_module.async_session_factory() as session:
+        for bid in ["book-1", "book-2"]:
+            exists = await session.get(Book, bid)
+            if not exists:
+                session.add(Book(
+                    id=bid,
+                    title=f"Test Book {bid}",
+                    author="Test Author",
+                    isbn=str(uuid.uuid4())[:13],
+                    total_copies=3,
+                    available_copies=3,
+                ))
+        await session.commit()
 
 
 @pytest.mark.asyncio
@@ -178,7 +199,13 @@ async def test_all_rentals_filter_overdue(rental_client, user_token, staff_token
 async def test_rent_book_unverified_user(rental_client):
     from auth_service.service import create_access_token
 
-    token = create_access_token(user_id="unverified-user", role="user", is_verified=False)
+    token = create_access_token(
+        user_id="unverified-user",
+        role="user",
+        email="unverified@test.com",
+        full_name="Unverified",
+        is_verified=False,
+    )
 
     resp = await rental_client.post(
         "/rentals",

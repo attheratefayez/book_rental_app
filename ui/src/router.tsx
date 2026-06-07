@@ -26,6 +26,8 @@ import { RentalsManage } from "@/pages/staff/RentalsManage";
 
 import { ManagerDashboard } from "@/pages/manager/Dashboard";
 import { StaffManage } from "@/pages/manager/StaffManage";
+import { UserManage } from "@/pages/manager/UserManage";
+import { Profile } from "@/pages/shared/Profile";
 
 import { AdminDashboard } from "@/pages/admin/Dashboard";
 
@@ -58,6 +60,7 @@ export const router = createBrowserRouter([
         element: <UserLayout />,
         children: [
           { path: ROUTES.USER_DASHBOARD, element: <UserDashboard /> },
+          { path: ROUTES.USER_PROFILE, element: <Profile /> },
           { path: ROUTES.MY_RENTALS, element: <MyRentals /> },
         ],
       },
@@ -72,6 +75,7 @@ export const router = createBrowserRouter([
         element: <StaffLayout />,
         children: [
           { path: ROUTES.STAFF_DASHBOARD, element: <StaffDashboard /> },
+          { path: ROUTES.STAFF_PROFILE, element: <Profile /> },
           { path: ROUTES.STAFF_BOOKS, element: <BooksManage /> },
           { path: ROUTES.STAFF_BOOKS_NEW, element: <BookCreate /> },
           { path: ROUTES.STAFF_BOOKS_EDIT, element: <BookEdit /> },
@@ -89,7 +93,13 @@ export const router = createBrowserRouter([
         element: <ManagerLayout />,
         children: [
           { path: ROUTES.MANAGER_DASHBOARD, element: <ManagerDashboard /> },
+          { path: ROUTES.MANAGER_PROFILE, element: <Profile /> },
+          { path: ROUTES.MANAGER_BOOKS, element: <BooksManage /> },
+          { path: ROUTES.MANAGER_BOOKS_NEW, element: <BookCreate /> },
+          { path: ROUTES.MANAGER_BOOKS_EDIT, element: <BookEdit /> },
+          { path: ROUTES.MANAGER_RENTALS, element: <RentalsManage /> },
           { path: ROUTES.MANAGER_STAFF, element: <StaffManage /> },
+          { path: ROUTES.MANAGER_USERS, element: <UserManage /> },
         ],
       },
     ],

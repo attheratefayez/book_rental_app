@@ -12,13 +12,13 @@ import type { Rental } from "@/types/rental";
 export function RentalsManage() {
   const [rentals, setRentals] = useState<Rental[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [statusFilter, setStatusFilter] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
 
   const fetchRentals = () => {
     setIsLoading(true);
     const filters: any = {};
-    if (statusFilter) filters.status = statusFilter;
+    if (statusFilter && statusFilter !== "all") filters.status = statusFilter;
 
     getAllRentals(filters)
       .then((res) => setRentals(res.items))
@@ -74,7 +74,7 @@ export function RentalsManage() {
             <SelectValue placeholder="All statuses" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="">All statuses</SelectItem>
+            <SelectItem value="all">All statuses</SelectItem>
             <SelectItem value="active">Active</SelectItem>
             <SelectItem value="returned">Returned</SelectItem>
             <SelectItem value="overdue">Overdue</SelectItem>

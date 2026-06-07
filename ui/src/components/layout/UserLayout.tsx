@@ -1,5 +1,5 @@
 import { Outlet, useNavigate } from "react-router-dom";
-import { LayoutDashboard, BookOpen, History, LogOut, User } from "lucide-react";
+import { LayoutDashboard, BookOpen, History, LogOut, User, UserCircle } from "lucide-react";
 import { Sidebar } from "./Sidebar";
 import { useAuth } from "@/context/AuthContext";
 import { ROUTES } from "@/lib/constants";
@@ -17,6 +17,7 @@ const sidebarItems = [
   { label: "Dashboard", href: ROUTES.USER_DASHBOARD, icon: LayoutDashboard },
   { label: "Browse Books", href: ROUTES.BOOKS, icon: BookOpen },
   { label: "My Rentals", href: ROUTES.MY_RENTALS, icon: History },
+  { label: "Profile", href: ROUTES.USER_PROFILE, icon: UserCircle },
 ];
 
 export function UserLayout() {
@@ -49,7 +50,7 @@ export function UserLayout() {
                 {state.user?.email}
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuItem>
+              <DropdownMenuItem onClick={() => navigate(ROUTES.USER_PROFILE)}>
                 <User className="h-4 w-4 mr-2" /> Profile
               </DropdownMenuItem>
               <DropdownMenuSeparator />

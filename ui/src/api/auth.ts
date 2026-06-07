@@ -20,3 +20,17 @@ export async function getProfile(): Promise<User> {
   const res = await apiClient.get("/auth/me");
   return res.data;
 }
+
+export async function updateProfile(data: { current_password: string } & Partial<Pick<User, "full_name" | "email"> & { password: string; avatar_url: string }>): Promise<User> {
+  const res = await apiClient.put("/auth/me", data);
+  return res.data;
+}
+
+export async function uploadAvatar(file: File): Promise<User> {
+  const formData = new FormData();
+  formData.append("file", file);
+  const res = await apiClient.post("/auth/me/avatar", formData, {
+    headers: { "Content-Type": "multipart/form-data" },
+  });
+  return res.data;
+}

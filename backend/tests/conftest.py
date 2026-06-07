@@ -127,3 +127,44 @@ async def user_token():
         algorithm=settings.jwt_algorithm,
     )
     return token
+
+
+@pytest.fixture
+async def manager_token():
+    user_id = str(uuid.uuid4())
+    email = f"manager-{user_id[:8]}@test.com"
+    async with auth_service_module.async_session_factory() as session:
+        from auth_service.models import User
+        from auth_service.service import hash_password
+
+        session.add(User(
+            id=user_id,
+            email=email,
+            password_hash=hash_password("ManagerPass123"),
+            full_name="Manager User",
+            role="manager",
+            is_verified=True,
+        ))
+        await session.commit()
+
+    token = jwt.encode(
+        {
+            "sub": user_id,
+            "role": "manager",
+            "is_verified": True,
+            "exp": datetime.now(timezone.utc) + timedelta(hours=1),
+            "type": "access",
+        },
+        settings.jwt_secret_key,
+        algorithm=settings.jwt_algorithm,
+    )
+    return token, user_id
+
+
+@pytest.fixture
+async def main_client():
+    from main import app
+
+    transport = ASGITransport(app=app)
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        yield client

@@ -39,7 +39,7 @@ export function Login() {
       };
 
       loginSuccess(user, tokens);
-      redirectByRole();
+      redirectByRole(user.role);
       toast({ title: "Welcome back!", description: `Logged in as ${user.full_name}` });
     } catch (err: any) {
       const message = err.response?.data?.detail || "Login failed. Please try again.";

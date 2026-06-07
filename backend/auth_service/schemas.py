@@ -38,6 +38,14 @@ class TokenResponse(BaseModel):
     refresh_token: str
 
 
+class UpdateProfileRequest(BaseModel):
+    current_password: str | None = None
+    full_name: str | None = None
+    email: EmailStr | None = None
+    password: str | None = None
+    avatar_url: str | None = None
+
+
 class UserResponse(BaseModel):
     """
     Public user data returned after registration or profile requests.
@@ -48,3 +56,5 @@ class UserResponse(BaseModel):
     role: str
     created_at: str
     is_verified: bool
+    avatar_url: str | None = None
+    managed_by: str | None = None

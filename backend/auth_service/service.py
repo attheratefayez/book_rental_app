@@ -138,6 +138,34 @@ async def get_user_by_id(user_id: str) -> User | None:
         return result.scalar_one_or_none()
 
 
+async def update_profile(user_id: str, data: dict) -> User:
+    async with async_session_factory() as session:
+        user = await session.get(User, user_id)
+        if not user:
+            raise ValueError("User not found")
+
+        current_password = data.pop("current_password", None)
+        if current_password and not verify_password(current_password, user.password_hash):
+            raise ValueError("Current password is incorrect")
+
+        if "email" in data and data["email"] and data["email"] != user.email:
+            result = await session.execute(select(User).where(User.email == data["email"]))
+            if result.scalar_one_or_none():
+                raise ValueError("Email already in use")
+
+        updatable = {"full_name", "email", "avatar_url"}
+        for key in updatable:
+            if key in data and data[key] is not None:
+                setattr(user, key, data[key])
+
+        if data.get("password"):
+            user.password_hash = hash_password(data["password"])
+
+        await session.commit()
+        await session.refresh(user)
+        return user
+
+
 async def verify_email(token: str):
 
     async with async_session_factory() as session:

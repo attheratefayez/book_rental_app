@@ -21,5 +21,6 @@
       "@/*": ["./src/*"]
     }
   },
+  "exclude": ["src/test"],
   "include": ["src"]
 }

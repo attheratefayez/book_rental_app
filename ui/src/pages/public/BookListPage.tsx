@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Search, BookOpen, Users } from "lucide-react";
+import { Search, BookOpen, Users, ImageIcon } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
@@ -8,6 +8,30 @@ import { Badge } from "@/components/ui/badge";
 import { getBooks } from "@/api/books";
 import type { Book, BookFilters } from "@/types/book";
 import { ROUTES } from "@/lib/constants";
+
+const COVER_BASE = "https://covers.openlibrary.org/b/isbn";
+
+function BookCover({ isbn, title, className = "" }: { isbn?: string; title: string; className?: string }) {
+  const [error, setError] = useState(false);
+
+  if (!isbn || error) {
+    return (
+      <div className={`${className} bg-muted flex items-center justify-center rounded-lg`}>
+        <ImageIcon className="h-8 w-8 text-muted-foreground/50" />
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={`${COVER_BASE}/${isbn}-M.jpg`}
+      alt={title}
+      className={`${className} object-cover rounded-lg`}
+      onError={() => setError(true)}
+      loading="lazy"
+    />
+  );
+}
 
 export function BookListPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -82,17 +106,15 @@ export function BookListPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {books.map((book) => (
               <Link key={book.id} to={`${ROUTES.BOOKS}/${book.id}`}>
-                <Card className="h-full hover:shadow-lg transition-shadow border-0 bg-card cursor-pointer">
-                  <CardContent className="p-5">
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
-                      <BookOpen className="h-6 w-6 text-primary" />
-                    </div>
-                    <h3 className="font-semibold text-lg mb-1 line-clamp-1">{book.title}</h3>
-                    <p className="text-sm text-muted-foreground mb-3">{book.author}</p>
-                    <p className="text-sm text-muted-foreground line-clamp-2 mb-4">
+                <Card className="h-full hover:shadow-lg transition-shadow border-0 bg-card cursor-pointer overflow-hidden">
+                  <BookCover isbn={book.isbn} title={book.title} className="w-full h-48" />
+                  <CardContent className="p-4">
+                    <h3 className="font-semibold text-base mb-0.5 line-clamp-1">{book.title}</h3>
+                    <p className="text-sm text-muted-foreground mb-2">{book.author}</p>
+                    <p className="text-xs text-muted-foreground line-clamp-2 mb-3">
                       {book.description}
                     </p>
-                    <div className="flex flex-wrap gap-1.5 mb-3">
+                    <div className="flex flex-wrap gap-1">
                       {book.categories.slice(0, 2).map((cat) => (
                         <Badge key={cat} variant="secondary" className="text-xs">
                           {cat}
@@ -100,9 +122,9 @@ export function BookListPage() {
                       ))}
                     </div>
                   </CardContent>
-                  <CardFooter className="border-t px-5 py-3 flex justify-between text-sm">
+                  <CardFooter className="border-t px-4 py-2.5 flex justify-between text-xs">
                     <span className="flex items-center gap-1 text-muted-foreground">
-                      <Users className="h-3.5 w-3.5" /> {book.available_copies} / {book.total_copies}
+                      <Users className="h-3 w-3" /> {book.available_copies} / {book.total_copies}
                     </span>
                     <span className={book.available_copies > 0 ? "text-emerald-400 font-medium" : "text-red-500 font-medium"}>
                       {book.available_copies > 0 ? "Available" : "Out of stock"}

@@ -18,10 +18,12 @@ export const ROUTES = {
 
   // User
   USER_DASHBOARD: "/dashboard",
+  USER_PROFILE: "/dashboard/profile",
   MY_RENTALS: "/rentals",
 
   // Staff
   STAFF_DASHBOARD: "/staff/dashboard",
+  STAFF_PROFILE: "/staff/profile",
   STAFF_BOOKS: "/staff/books",
   STAFF_BOOKS_NEW: "/staff/books/new",
   STAFF_BOOKS_EDIT: "/staff/books/:id/edit",
@@ -29,7 +31,13 @@ export const ROUTES = {
 
   // Manager
   MANAGER_DASHBOARD: "/manager/dashboard",
+  MANAGER_PROFILE: "/manager/profile",
+  MANAGER_BOOKS: "/manager/books",
+  MANAGER_BOOKS_NEW: "/manager/books/new",
+  MANAGER_BOOKS_EDIT: "/manager/books/:id/edit",
+  MANAGER_RENTALS: "/manager/rentals",
   MANAGER_STAFF: "/manager/staff",
+  MANAGER_USERS: "/manager/users",
 
   // Admin
   ADMIN: "/admin",

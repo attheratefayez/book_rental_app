@@ -3,6 +3,7 @@ import type { AuthState, User, Tokens } from "@/types/auth";
 import { setTokens, clearTokens, setLogoutHandler } from "@/api/client";
 import apiClient from "@/api/client";
 import { getProfile } from "@/api/auth";
+import { toast } from "@/hooks/use-toast";
 
 type AuthAction =
   | { type: "LOGIN_SUCCESS"; payload: { user: User; tokens: Tokens } }
@@ -10,7 +11,7 @@ type AuthAction =
   | { type: "SET_USER"; payload: User }
   | { type: "SET_LOADING"; payload: boolean };
 
-function authReducer(state: AuthState, action: AuthAction): AuthState {
+export function authReducer(state: AuthState, action: AuthAction): AuthState {
   switch (action.type) {
     case "LOGIN_SUCCESS":
       return {
@@ -23,7 +24,7 @@ function authReducer(state: AuthState, action: AuthAction): AuthState {
     case "LOGOUT":
       return { user: null, accessToken: null, refreshToken: null, isAuthenticated: false, isLoading: false };
     case "SET_USER":
-      return { ...state, user: action.payload, isLoading: false };
+      return { ...state, user: action.payload, isAuthenticated: true, isLoading: false };
     case "SET_LOADING":
       return { ...state, isLoading: action.payload };
     default:
@@ -43,6 +44,7 @@ interface AuthContextValue {
   state: AuthState;
   loginSuccess: (user: User, tokens: Tokens) => void;
   logout: () => void;
+  refreshUser: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -60,6 +62,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     clearTokens();
     localStorage.removeItem("refresh_token");
     dispatch({ type: "LOGOUT" });
+  };
+
+  const refreshUser = async () => {
+    try {
+      const user = await getProfile();
+      dispatch({ type: "SET_USER", payload: user });
+    } catch {
+      toast({ title: "Session expired", description: "Please log in again.", variant: "destructive" });
+      logout();
+    }
   };
 
   useEffect(() => {
@@ -90,7 +102,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ state, loginSuccess, logout }}>
+    <AuthContext.Provider value={{ state, loginSuccess, logout, refreshUser }}>
       {children}
     </AuthContext.Provider>
   );

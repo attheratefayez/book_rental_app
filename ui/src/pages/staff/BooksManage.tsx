@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Plus, Pencil, Trash2, Loader2, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,6 +11,11 @@ import { toast } from "@/hooks/use-toast";
 import type { Book } from "@/types/book";
 
 export function BooksManage() {
+  const location = useLocation();
+  const isManager = location.pathname.startsWith("/manager");
+  const booksNew = isManager ? ROUTES.MANAGER_BOOKS_NEW : ROUTES.STAFF_BOOKS_NEW;
+  const booksEdit = isManager ? ROUTES.MANAGER_BOOKS_EDIT : ROUTES.STAFF_BOOKS_EDIT;
+
   const [books, setBooks] = useState<Book[]>([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
@@ -19,9 +24,9 @@ export function BooksManage() {
 
   const perPage = 15;
 
-  const fetchBooks = () => {
+  const fetchBooks = (s: string, p: number) => {
     setIsLoading(true);
-    getBooks({ search: search || undefined, page, per_page: perPage })
+    getBooks({ search: s || undefined, page: p, per_page: perPage })
       .then((res) => {
         setBooks(res.items);
         setTotal(res.total);
@@ -30,12 +35,12 @@ export function BooksManage() {
       .finally(() => setIsLoading(false));
   };
 
-  useEffect(() => { fetchBooks(); }, [page]);
+  useEffect(() => { fetchBooks(search, page); }, [search, page]);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     setPage(1);
-    fetchBooks();
+    fetchBooks(search, 1);
   };
 
   const handleDelete = async (id: string, title: string) => {
@@ -43,7 +48,7 @@ export function BooksManage() {
     try {
       await deleteBook(id);
       toast({ title: "Book deleted", description: `"${title}" has been removed.` });
-      fetchBooks();
+      fetchBooks(search, page);
     } catch {
       toast({ title: "Failed to delete", variant: "destructive" });
     }
@@ -58,7 +63,7 @@ export function BooksManage() {
           <h1 className="text-2xl font-bold text-primary">Books</h1>
           <p className="text-muted-foreground">{total} books in catalog</p>
         </div>
-        <Link to={ROUTES.STAFF_BOOKS_NEW}>
+        <Link to={booksNew}>
           <Button>
             <Plus className="h-4 w-4 mr-2" /> Add Book
           </Button>
@@ -123,7 +128,7 @@ export function BooksManage() {
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center gap-1">
-                      <Link to={`${ROUTES.STAFF_BOOKS}/${book.id}/edit`}>
+                      <Link to={booksEdit.replace(":id", book.id)}>
                         <Button variant="ghost" size="icon" className="h-8 w-8">
                           <Pencil className="h-4 w-4" />
                         </Button>

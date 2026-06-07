@@ -30,6 +30,19 @@ AVATAR_DIR = Path(__file__).resolve().parent.parent / "uploads" / "avatars"
 auth_router = APIRouter(prefix="/auth", tags=["auth"])
 
 
+def user_to_response(u: User) -> UserResponse:
+    return UserResponse(
+        id=u.id,
+        email=u.email,
+        full_name=u.full_name,
+        role=u.role,
+        created_at=u.created_at.isoformat() if u.created_at else "",
+        is_verified=u.is_verified,
+        avatar_url=u.avatar_url,
+        managed_by=u.managed_by,
+    )
+
+
 async def init_db():
     engine = create_engine(str(settings.auth_db_path))
     async with engine.begin() as conn:
@@ -45,17 +58,7 @@ async def init_db():
 async def signup_endpoint(body: RegisterRequest):
     try:
         new_user = await register(**body.model_dump())
-
-        return UserResponse(
-            id=new_user.id,
-            email=new_user.email,
-            full_name=new_user.full_name,
-            role=new_user.role,
-            created_at=new_user.created_at.isoformat(),
-            is_verified=new_user.is_verified,
-            avatar_url=new_user.avatar_url,
-            managed_by=new_user.managed_by,
-        )
+        return user_to_response(new_user)
 
     except ValueError as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
@@ -99,32 +102,14 @@ async def me_endpoint(user: dict = Depends(get_current_user)):
     db_user = await get_user_by_id(user["id"])
     if not db_user:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
-    return UserResponse(
-        id=db_user.id,
-        email=db_user.email,
-        full_name=db_user.full_name,
-        role=db_user.role,
-        created_at=db_user.created_at.isoformat() if db_user.created_at else "",
-        is_verified=db_user.is_verified,
-        avatar_url=db_user.avatar_url,
-        managed_by=db_user.managed_by,
-    )
+    return user_to_response(db_user)
 
 
 @auth_router.put("/me", response_model=UserResponse)
 async def update_me_endpoint(body: UpdateProfileRequest, user: dict = Depends(get_current_user)):
     try:
         updated = await update_profile(user["id"], body.model_dump(exclude_none=True))
-        return UserResponse(
-            id=updated.id,
-            email=updated.email,
-            full_name=updated.full_name,
-            role=updated.role,
-            created_at=updated.created_at.isoformat() if updated.created_at else "",
-            is_verified=updated.is_verified,
-            avatar_url=updated.avatar_url,
-            managed_by=updated.managed_by,
-        )
+        return user_to_response(updated)
     except ValueError as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
 
@@ -156,15 +141,6 @@ async def upload_avatar_endpoint(
     avatar_url = f"/uploads/avatars/{filename}"
     try:
         updated = await update_profile(user["id"], {"avatar_url": avatar_url})
-        return UserResponse(
-            id=updated.id,
-            email=updated.email,
-            full_name=updated.full_name,
-            role=updated.role,
-            created_at=updated.created_at.isoformat() if updated.created_at else "",
-            is_verified=updated.is_verified,
-            avatar_url=updated.avatar_url,
-            managed_by=updated.managed_by,
-        )
+        return user_to_response(updated)
     except ValueError as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))

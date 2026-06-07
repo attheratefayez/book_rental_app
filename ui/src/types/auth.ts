@@ -5,6 +5,8 @@ export interface User {
   role: "user" | "staff" | "manager" | "admin";
   created_at: string;
   is_verified: boolean;
+  avatar_url?: string;
+  managed_by?: string;
 }
 
 export interface LoginRequest {

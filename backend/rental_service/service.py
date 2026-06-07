@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta, timezone
 
+from fastapi import HTTPException, status
 from sqlalchemy import select
 
 from book_service.models import Book
@@ -22,16 +23,33 @@ async def get_book_title(book_id: str) -> str | None:
 
 
 async def rent_book(user_id: str, book_id: str, days: int) -> Rental:
-    async with async_session_factory() as session:
-        rental = Rental(
-            user_id=user_id,
-            book_id=book_id,
-            due_at=datetime.now(timezone.utc) + timedelta(days=days),
-        )
-        session.add(rental)
-        await session.commit()
-        await session.refresh(rental)
-        return rental
+    async with books_session_factory() as bsession:
+        book = await bsession.get(Book, book_id)
+        if not book:
+            raise HTTPException(status_code=404, detail="Book not found")
+        if book.available_copies < 1:
+            raise HTTPException(status_code=400, detail="No copies available")
+        book.available_copies -= 1
+        await bsession.commit()
+
+    try:
+        async with async_session_factory() as session:
+            rental = Rental(
+                user_id=user_id,
+                book_id=book_id,
+                due_at=datetime.now(timezone.utc) + timedelta(days=days),
+            )
+            session.add(rental)
+            await session.commit()
+            await session.refresh(rental)
+            return rental
+    except Exception:
+        async with books_session_factory() as bsession:
+            book = await bsession.get(Book, book_id)
+            if book:
+                book.available_copies += 1
+                await bsession.commit()
+        raise
 
 
 async def return_book(rental_id: str, processed_by: str) -> Rental | None:
@@ -47,7 +65,14 @@ async def return_book(rental_id: str, processed_by: str) -> Rental | None:
         rental.processed_by = processed_by
         await session.commit()
         await session.refresh(rental)
-        return rental
+
+    async with books_session_factory() as bsession:
+        book = await bsession.get(Book, rental.book_id)
+        if book:
+            book.available_copies += 1
+            await bsession.commit()
+
+    return rental
 
 
 async def get_user_rentals(user_id: str) -> list[Rental]:

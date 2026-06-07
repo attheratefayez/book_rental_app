@@ -1,5 +1,5 @@
 import { Outlet, useNavigate } from "react-router-dom";
-import { LayoutDashboard, BookOpen, ScrollText, LogOut, User, Shield } from "lucide-react";
+import { LayoutDashboard, BookOpen, ScrollText, LogOut, User, Shield, UserCircle } from "lucide-react";
 import { Sidebar } from "./Sidebar";
 import { useAuth } from "@/context/AuthContext";
 import { ROUTES } from "@/lib/constants";
@@ -18,6 +18,7 @@ const sidebarItems = [
   { label: "Dashboard", href: ROUTES.STAFF_DASHBOARD, icon: LayoutDashboard },
   { label: "Books", href: ROUTES.STAFF_BOOKS, icon: BookOpen },
   { label: "Rentals", href: ROUTES.STAFF_RENTALS, icon: ScrollText },
+  { label: "Profile", href: ROUTES.STAFF_PROFILE, icon: UserCircle },
 ];
 
 export function StaffLayout() {
@@ -55,7 +56,7 @@ export function StaffLayout() {
                 {state.user?.email}
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuItem>
+              <DropdownMenuItem onClick={() => navigate(ROUTES.STAFF_PROFILE)}>
                 <User className="h-4 w-4 mr-2" /> Profile
               </DropdownMenuItem>
               <DropdownMenuSeparator />

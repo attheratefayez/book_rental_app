@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { BookOpen, ArrowLeft, Calendar, CheckCircle, Loader2 } from "lucide-react";
+import { ArrowLeft, Calendar, CheckCircle, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -12,6 +12,8 @@ import { useAuth } from "@/context/AuthContext";
 import { ROUTES } from "@/lib/constants";
 import { toast } from "@/hooks/use-toast";
 import type { Book } from "@/types/book";
+
+const COVER_BASE = "https://covers.openlibrary.org/b/isbn";
 
 export function BookDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -67,11 +69,18 @@ export function BookDetailPage() {
 
       <div className="grid md:grid-cols-3 gap-10">
         <div className="md:col-span-2">
-          <div className="flex items-start gap-4 mb-6">
-            <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">
-              <BookOpen className="h-8 w-8 text-primary" />
+          <div className="flex items-start gap-6 mb-6">
+            <div className="shrink-0 w-40 hidden sm:block">
+              {book.isbn ? (
+                <img
+                  src={`${COVER_BASE}/${book.isbn}-L.jpg`}
+                  alt={book.title}
+                  className="w-full rounded-lg shadow-md"
+                  onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+                />
+              ) : null}
             </div>
-            <div>
+            <div className="min-w-0">
               <h1 className="text-3xl font-bold text-primary mb-2">{book.title}</h1>
               <p className="text-xl text-muted-foreground mb-3">by {book.author}</p>
               <div className="flex flex-wrap gap-2 mb-4">

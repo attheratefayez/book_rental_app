@@ -18,12 +18,4 @@ class ConsoleEmailProvider(EmailProvider):
         logger.info("=== END ===")
 
 
-class SmtpEmailProvider(EmailProvider):
-    def __init__(self, host: str, port: int, user: str, password: str):
-        self.host = host
-        self.port = port
-        self.user = user
-        self.password = password
 
-    async def send(self, to: str, subject: str, body: str) -> None:
-        logger.info("SMTP send to %s (not implemented)", to)
