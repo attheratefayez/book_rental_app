@@ -56,5 +56,7 @@ class UserResponse(BaseModel):
     role: str
     created_at: str
     is_verified: bool
+    is_suspended: bool = False
+    suspended_at: str | None = None
     avatar_url: str | None = None
     managed_by: str | None = None

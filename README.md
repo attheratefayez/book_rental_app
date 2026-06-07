@@ -2,6 +2,8 @@
 
 Multi-role book rental platform with a React frontend and FastAPI backend, containerized with Docker.
 
+![Book Rental UI](ui/book_rental_ui.png)
+
 ## Architecture
 
 ```

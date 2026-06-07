@@ -17,6 +17,7 @@ class RentalResponse(BaseModel):
     rented_at: datetime
     due_at: datetime
     returned_at: Optional[datetime] = None
+    fine: float = 0.0
 
 
 class RentalListResponse(BaseModel):

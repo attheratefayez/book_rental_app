@@ -5,6 +5,8 @@ export interface User {
   role: "user" | "staff" | "manager" | "admin";
   created_at: string;
   is_verified: boolean;
+  is_suspended: boolean;
+  suspended_at: string | null;
   avatar_url?: string;
   managed_by?: string;
 }

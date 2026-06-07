@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { BookOpen, Clock, CheckCircle, AlertCircle, ArrowRight } from "lucide-react";
+import { AlertCircle, AlertTriangle, ArrowRight, BookOpen, CheckCircle, Clock, DollarSign } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -28,11 +28,29 @@ export function UserDashboard() {
       .catch(() => {});
   }, []);
 
-  const activeRentals = rentals.filter((r) => r.status === "active" || r.status === "overdue");
-  const overdueRentals = rentals.filter((r) => r.status === "overdue");
+  const activeRentals = rentals.filter((r) => r.status === "active");
+  const overdueRentals = rentals.filter((r) => {
+    const due = new Date(r.due_at);
+    return r.status === "active" && due < new Date();
+  });
+  const totalFines = rentals.reduce((sum, r) => sum + (r.fine || 0), 0);
 
   return (
     <div>
+      {state.user?.is_suspended && (
+        <div className="mb-6 p-4 rounded-lg border border-red-500/50 bg-red-500/10 flex items-start gap-3">
+          <AlertTriangle className="h-5 w-5 text-red-400 shrink-0 mt-0.5" />
+          <div>
+            <p className="font-semibold text-red-400">Account Suspended</p>
+            <p className="text-sm text-red-300">
+              Your account has been suspended due to {overdueRentals.length} overdue book(s).
+              Please return overdue books to resume renting.
+              {totalFines > 0 && ` Outstanding fines: $${totalFines.toFixed(2)}.`}
+            </p>
+          </div>
+        </div>
+      )}
+
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-primary">Welcome, {state.user?.full_name?.split(" ")[0]}</h1>
         <p className="text-muted-foreground">Here's what's happening with your account.</p>
@@ -88,6 +106,20 @@ export function UserDashboard() {
         </Card>
       </div>
 
+      {totalFines > 0 && (
+        <Card className="border-0 bg-card shadow-sm mb-6">
+          <CardContent className="p-5 flex items-center gap-4">
+            <div className="rounded-xl bg-amber-500/20 p-3">
+              <DollarSign className="h-5 w-5 text-amber-400" />
+            </div>
+            <div>
+              <p className="text-2xl font-bold">${totalFines.toFixed(2)}</p>
+              <p className="text-sm text-muted-foreground">Total Outstanding Fines</p>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
       <div className="grid lg:grid-cols-2 gap-6">
         {activeRentals.length > 0 && (
           <Card className="border-0 bg-card shadow-sm">
@@ -103,8 +135,8 @@ export function UserDashboard() {
                       Due: {new Date(rental.due_at).toLocaleDateString()}
                     </p>
                   </div>
-                  <Badge variant={rental.status === "overdue" ? "destructive" : "warning"}>
-                    {rental.status}
+                  <Badge variant={new Date(rental.due_at) < new Date() ? "destructive" : "warning"}>
+                    {new Date(rental.due_at) < new Date() ? "overdue" : "active"}
                   </Badge>
                 </div>
               ))}

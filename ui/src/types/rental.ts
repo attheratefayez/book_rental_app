@@ -6,6 +6,7 @@ export interface Rental {
   rented_at: string;
   due_at: string;
   returned_at: string | null;
+  fine: number;
 }
 
 export interface RentalRequest {

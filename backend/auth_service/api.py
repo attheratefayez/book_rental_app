@@ -38,6 +38,8 @@ def user_to_response(u: User) -> UserResponse:
         role=u.role,
         created_at=u.created_at.isoformat() if u.created_at else "",
         is_verified=u.is_verified,
+        is_suspended=u.is_suspended,
+        suspended_at=u.suspended_at.isoformat() if u.suspended_at else None,
         avatar_url=u.avatar_url,
         managed_by=u.managed_by,
     )

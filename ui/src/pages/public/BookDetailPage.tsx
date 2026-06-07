@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft, Calendar, CheckCircle, Loader2 } from "lucide-react";
+import { AlertTriangle, ArrowLeft, Calendar, CheckCircle, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -116,6 +116,13 @@ export function BookDetailPage() {
 
               {book.available_copies > 0 ? (
                 <div className="space-y-4">
+                  {state.isAuthenticated && state.user?.is_suspended && (
+                    <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/50 flex items-start gap-2 text-sm">
+                      <AlertTriangle className="h-4 w-4 text-red-400 shrink-0 mt-0.5" />
+                      <span className="text-red-300">Account suspended due to overdue books. Return them to resume renting.</span>
+                    </div>
+                  )}
+
                   <div className="space-y-2">
                     <Label htmlFor="days">Rental Duration (days)</Label>
                     <Input
@@ -138,7 +145,7 @@ export function BookDetailPage() {
                     className="w-full"
                     size="lg"
                     onClick={handleRent}
-                    disabled={isRenting}
+                    disabled={isRenting || (state.isAuthenticated && !!state.user?.is_suspended)}
                   >
                     {isRenting ? <Loader2 className="h-5 w-5 animate-spin" /> : state.isAuthenticated ? "Rent Now" : "Login to Rent"}
                   </Button>

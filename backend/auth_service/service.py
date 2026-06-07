@@ -174,7 +174,7 @@ async def verify_email(token: str):
     async with async_session_factory() as session:
         result = await session.execute(select(VerificationToken).where(
             VerificationToken.token == token,
-            VerificationToken.used_at.is_(None), 
+            VerificationToken.used_at.is_(None),
             VerificationToken.expires_at > datetime.now(timezone.utc)
         ))
 
@@ -189,6 +189,30 @@ async def verify_email(token: str):
         user.is_verified = True
 
         await session.commit()
+        return user
+
+
+async def suspend_user(user_id: str, reason: str = "") -> User | None:
+    async with async_session_factory() as session:
+        user = await session.get(User, user_id)
+        if not user:
+            return None
+        user.is_suspended = True
+        user.suspended_at = datetime.now(timezone.utc)
+        await session.commit()
+        await session.refresh(user)
+        return user
+
+
+async def unsuspend_user(user_id: str) -> User | None:
+    async with async_session_factory() as session:
+        user = await session.get(User, user_id)
+        if not user:
+            return None
+        user.is_suspended = False
+        user.suspended_at = None
+        await session.commit()
+        await session.refresh(user)
         return user
 
 

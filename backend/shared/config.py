@@ -19,5 +19,8 @@ class Settings(BaseSettings):
     jwt_access_expire_minutes: int = 30
     jwt_refresh_expire_days: int = 7
 
+    overdue_fine_per_day: float = 1.0
+    suspension_overdue_threshold: int = 3
+
 
 settings = Settings()

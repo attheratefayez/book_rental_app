@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Loader2, Search } from "lucide-react";
+import { DollarSign, Loader2, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -88,6 +88,7 @@ export function RentalsManage() {
             <TableRow>
               <TableHead>Book</TableHead>
               <TableHead>Status</TableHead>
+              <TableHead>Fine</TableHead>
               <TableHead>Rented</TableHead>
               <TableHead>Due</TableHead>
               <TableHead>Returned</TableHead>
@@ -97,13 +98,13 @@ export function RentalsManage() {
           <TableBody>
             {isLoading ? (
               <TableRow>
-                <TableCell colSpan={6} className="text-center py-10">
+                <TableCell colSpan={7} className="text-center py-10">
                   <Loader2 className="h-6 w-6 animate-spin mx-auto text-primary" />
                 </TableCell>
               </TableRow>
             ) : filtered.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={6} className="text-center py-10 text-muted-foreground">
+                <TableCell colSpan={7} className="text-center py-10 text-muted-foreground">
                   No rentals found.
                 </TableCell>
               </TableRow>
@@ -112,6 +113,15 @@ export function RentalsManage() {
                 <TableRow key={rental.id}>
                   <TableCell className="font-medium">{rental.book_title}</TableCell>
                   <TableCell>{statusBadge(rental.status)}</TableCell>
+                  <TableCell>
+                    {rental.fine > 0 ? (
+                      <span className="flex items-center gap-1 text-red-400 text-sm font-medium">
+                        <DollarSign className="h-3 w-3" />${rental.fine.toFixed(2)}
+                      </span>
+                    ) : (
+                      <span className="text-muted-foreground text-sm">-</span>
+                    )}
+                  </TableCell>
                   <TableCell className="text-sm">{new Date(rental.rented_at).toLocaleDateString()}</TableCell>
                   <TableCell className="text-sm">{new Date(rental.due_at).toLocaleDateString()}</TableCell>
                   <TableCell className="text-sm">

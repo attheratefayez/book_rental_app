@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { BookOpen, Loader2 } from "lucide-react";
+import { BookOpen, DollarSign, Loader2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { getMyRentals } from "@/api/rentals";
@@ -70,7 +70,14 @@ export function MyRentals() {
                       </div>
                     </div>
                   </div>
-                  {statusBadge(rental.status)}
+                  <div className="flex items-center gap-2">
+                    {rental.fine > 0 && (
+                      <Badge variant="destructive" className="flex items-center gap-1">
+                        <DollarSign className="h-3 w-3" />${rental.fine.toFixed(2)}
+                      </Badge>
+                    )}
+                    {statusBadge(rental.status)}
+                  </div>
                 </div>
               ))}
             </div>

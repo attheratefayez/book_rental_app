@@ -14,6 +14,8 @@ class User(BookRentalModelBase):
     role = Column(String(20), nullable=False, default="user")  # user | staff | manager
     is_verified = Column(Boolean, default=False)
     is_deleted = Column(Boolean, default=False)
+    is_suspended = Column(Boolean, default=False)
+    suspended_at = Column(DateTime(timezone=True), nullable=True)
     managed_by = Column(Text, ForeignKey("users.id"), nullable=True)
     avatar_url = Column(Text, nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())

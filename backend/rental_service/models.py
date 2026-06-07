@@ -1,6 +1,6 @@
 import uuid
 
-from sqlalchemy import Column, DateTime, String
+from sqlalchemy import Column, DateTime, Float, String
 from sqlalchemy.sql import func
 
 from shared.database import BookRentalModelBase
@@ -17,3 +17,4 @@ class Rental(BookRentalModelBase):
     returned_at = Column(DateTime(timezone=True), nullable=True)
     status = Column(String(20), nullable=False, default="active")
     processed_by = Column(String, nullable=True)
+    fine = Column(Float, default=0.0)

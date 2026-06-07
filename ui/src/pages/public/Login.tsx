@@ -36,6 +36,8 @@ export function Login() {
         role: payload.role || "user",
         created_at: payload.created_at || new Date().toISOString(),
         is_verified: payload.is_verified !== false,
+        is_suspended: false,
+        suspended_at: null,
       };
 
       loginSuccess(user, tokens);

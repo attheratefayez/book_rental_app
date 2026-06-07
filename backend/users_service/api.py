@@ -36,6 +36,7 @@ async def list_users(manager: dict = Depends(require_role("manager"))):
             "full_name": u.full_name,
             "role": u.role,
             "is_verified": u.is_verified,
+            "is_suspended": u.is_suspended,
             "created_at": u.created_at.isoformat() if u.created_at else None,
         }
         for u in users
@@ -78,5 +79,6 @@ async def update_user(
         "full_name": user.full_name,
         "role": user.role,
         "is_verified": user.is_verified,
+        "is_suspended": user.is_suspended,
         "created_at": user.created_at.isoformat() if user.created_at else None,
     }

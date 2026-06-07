@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 
 from rental_service.schemas import RentalListResponse, RentalResponse, RentRequest
 from rental_service.service import (
+    calculate_and_update_fines,
     get_all_rentals,
     get_book_title,
     get_overdue_rentals,
@@ -17,21 +18,28 @@ router = APIRouter(prefix="/rentals", tags=["rentals"])
 
 
 async def init_db():
+    from auth_service.models import User
     from rental_service.models import Rental
-    engine = create_engine(str(settings.rentals_db_path))
-    async with engine.begin() as conn:
-        await conn.exec_driver_sql("PRAGMA journal_mode=WAL")
-        await conn.exec_driver_sql("PRAGMA foreign_keys=ON")
-        await conn.run_sync(lambda sync_conn: BookRentalModelBase.metadata.create_all(
-            sync_conn, tables=[Rental.__table__], checkfirst=True
-        ))
-    await engine.dispose()
+
+    for db_path, tables in [
+        (settings.rentals_db_path, [Rental.__table__]),
+        (settings.auth_db_path, [User.__table__]),
+    ]:
+        engine = create_engine(str(db_path))
+        async with engine.begin() as conn:
+            await conn.exec_driver_sql("PRAGMA journal_mode=WAL")
+            await conn.exec_driver_sql("PRAGMA foreign_keys=ON")
+            await conn.run_sync(lambda sync_conn: BookRentalModelBase.metadata.create_all(
+                sync_conn, tables=tables, checkfirst=True
+            ))
+        await engine.dispose()
 
 
 @router.post("", response_model=RentalResponse, status_code=status.HTTP_201_CREATED)
 async def rent_endpoint(body: RentRequest, user=Depends(get_current_user)):
     if user["role"] == "user" and not user.get("is_verified"):
         raise HTTPException(status_code=400, detail="Email not verified")
+    await calculate_and_update_fines(user["id"])
     rental = await rent_book(user["id"], body.book_id, body.days)
     return RentalResponse(
         id=rental.id,
@@ -40,6 +48,7 @@ async def rent_endpoint(body: RentRequest, user=Depends(get_current_user)):
         status=rental.status,
         rented_at=rental.rented_at,
         due_at=rental.due_at,
+        fine=rental.fine,
     )
 
 
@@ -56,6 +65,7 @@ async def return_endpoint(rental_id: str, user=Depends(require_role("staff"))):
         rented_at=rental.rented_at,
         due_at=rental.due_at,
         returned_at=rental.returned_at,
+        fine=rental.fine,
     )
 
 
@@ -72,6 +82,7 @@ async def my_rentals_endpoint(user=Depends(get_current_user)):
             rented_at=r.rented_at,
             due_at=r.due_at,
             returned_at=r.returned_at,
+            fine=r.fine,
         ))
     return RentalListResponse(items=items)
 
@@ -97,5 +108,6 @@ async def all_rentals_endpoint(
             rented_at=r.rented_at,
             due_at=r.due_at,
             returned_at=r.returned_at,
+            fine=r.fine,
         ))
     return RentalListResponse(items=items)

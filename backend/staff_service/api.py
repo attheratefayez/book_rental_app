@@ -62,6 +62,7 @@ async def create_staff(
         "full_name": staff.full_name,
         "role": staff.role,
         "is_verified": staff.is_verified,
+        "is_suspended": staff.is_suspended,
         "created_at": staff.created_at.isoformat() if staff.created_at else None,
     }
 
@@ -80,6 +81,7 @@ async def list_staff(manager: dict = Depends(require_role("manager"))):
             "full_name": u.full_name,
             "role": u.role,
             "is_verified": u.is_verified,
+            "is_suspended": u.is_suspended,
             "created_at": u.created_at.isoformat() if u.created_at else None,
         }
         for u in staff_list
@@ -122,6 +124,7 @@ async def update_staff(
         "full_name": staff.full_name,
         "role": staff.role,
         "is_verified": staff.is_verified,
+        "is_suspended": staff.is_suspended,
         "created_at": staff.created_at.isoformat() if staff.created_at else None,
     }
 
