@@ -1,9 +1,36 @@
 import asyncio
+import json
+import urllib.request
 import uuid
 from sqlalchemy import select
 from shared.database import BookRentalModelBase
 from book_service.models import Book, BookCategory, Category
 from book_service import service as book_service_module
+
+
+def fetch_ol_covers(isbns: list[str]) -> dict[str, str | None]:
+    if not isbns:
+        return {}
+    batch_size = 50
+    result: dict[str, str | None] = {}
+    for i in range(0, len(isbns), batch_size):
+        batch = isbns[i:i + batch_size]
+        keys = ",".join(f"ISBN:{isbn}" for isbn in batch)
+        url = f"https://openlibrary.org/api/books?bibkeys={keys}&format=json&jscmd=data"
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "BookRentalApp/1.0"})
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                data = json.loads(resp.read())
+            for isbn in batch:
+                entry = data.get(f"ISBN:{isbn}", {})
+                cover = entry.get("cover", {}) if isinstance(entry, dict) else {}
+                large = cover.get("large") or cover.get("medium") or cover.get("small")
+                result[isbn] = large
+        except Exception as e:
+            print(f"  Warning: OL API failed for batch: {e}")
+            for isbn in batch:
+                result[isbn] = None
+    return result
 
 CATEGORIES = [
     "detective", "thriller", "sci-fi", "fantasy", "adventure",
@@ -282,6 +309,13 @@ async def seed():
     async_session_factory = book_service_module.async_session_factory
     async with engine.begin() as conn:
         await conn.run_sync(BookRentalModelBase.metadata.create_all)
+
+    all_isbns = [isbn for _, _, _, _, isbn in BOOKS if isbn]
+    print(f"Fetching cover URLs for {len(all_isbns)} ISBNs from Open Library…")
+    ol_covers = fetch_ol_covers(all_isbns)
+    real_covers = sum(1 for v in ol_covers.values() if v)
+    print(f"  Found {real_covers} real covers, {len(all_isbns) - real_covers} without.")
+
     async with async_session_factory() as session:
         cat_map = {}
         for name in CATEGORIES:
@@ -300,7 +334,7 @@ async def seed():
                 continue
 
             isbn = known_isbn or str(uuid.uuid4().int)[:13]
-            cover_url = f"https://covers.openlibrary.org/b/isbn/{isbn}-M.jpg" if known_isbn else None
+            cover_url = ol_covers.get(known_isbn) if known_isbn else None
             book = Book(
                 id=str(uuid.uuid4()),
                 title=title,
@@ -319,6 +353,5 @@ async def seed():
 
         await session.commit()
         print(f"Seeded {count} books across {len(CATEGORIES)} categories.")
-
 
 asyncio.run(seed())

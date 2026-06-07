@@ -75,6 +75,10 @@ export function BookDetailPage() {
                   alt={book.title}
                   className="w-full rounded-lg shadow-md"
                   onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+                  onLoad={(e) => {
+                    const img = e.target as HTMLImageElement;
+                    if (img.naturalWidth <= 1) img.style.display = "none";
+                  }}
                 />
               ) : null}
             </div>

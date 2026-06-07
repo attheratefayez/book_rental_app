@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Search, BookOpen, Users, ImageIcon } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -10,9 +10,10 @@ import type { Book, BookFilters } from "@/types/book";
 import { ROUTES } from "@/lib/constants";
 
 function BookCover({ coverUrl, title, className = "" }: { coverUrl?: string; title: string; className?: string }) {
-  const [error, setError] = useState(false);
+  const [showPlaceholder, setShowPlaceholder] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
 
-  if (!coverUrl || error) {
+  if (!coverUrl || showPlaceholder) {
     return (
       <div className={`${className} bg-muted flex items-center justify-center rounded-lg`}>
         <ImageIcon className="h-8 w-8 text-muted-foreground/50" />
@@ -22,10 +23,16 @@ function BookCover({ coverUrl, title, className = "" }: { coverUrl?: string; tit
 
   return (
     <img
+      ref={imgRef}
       src={coverUrl}
       alt={title}
       className={`${className} object-cover rounded-lg`}
-      onError={() => setError(true)}
+      onError={() => setShowPlaceholder(true)}
+      onLoad={() => {
+        if (imgRef.current && imgRef.current.naturalWidth <= 1) {
+          setShowPlaceholder(true);
+        }
+      }}
       loading="lazy"
     />
   );
