@@ -24,7 +24,7 @@ class VerificationToken(BookRentalModelBase):
     __tablename__ = "verification_tokens"
 
     id = Column(Text, primary_key=True, default=lambda: str(uuid.uuid4()))
-    user_id = Column(Text, ForeignKey("users.id"), nullable=False)
+    user_id = Column(Text, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
     token = Column(String(255), unique=True, nullable=False, index=True)
     expires_at = Column(DateTime(timezone=True), nullable=False)
     used_at = Column(DateTime(timezone=True), nullable=True)
