@@ -8,11 +8,11 @@ from auth_service import service as auth_service_module
 
 USERS = [
     # (email, password, full_name, role)
-    ("manager1@example.com", "admin123", "Alice Manager", "manager"),
-    ("manager2@example.com", "admin123", "Bob Manager", "manager"),
-    ("staff1@example.com", "staff123", "Carol Staff", "staff"),
-    ("staff2@example.com", "staff123", "Dave Staff", "staff"),
-    ("staff3@example.com", "staff123", "Eve Staff", "staff"),
+    ("manager1@bookrental.com", "admin123", "Alice Manager", "manager"),
+    ("manager2@bookrental.com", "admin123", "Bob Manager", "manager"),
+    ("staff1@bookrental.com", "staff123", "Carol Staff", "staff"),
+    ("staff2@bookrental.com", "staff123", "Dave Staff", "staff"),
+    ("staff3@bookrental.com", "staff123", "Eve Staff", "staff"),
 ]
 
 async def seed():

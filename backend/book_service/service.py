@@ -104,6 +104,12 @@ async def update_book(book_id: str, data: dict):
         if not book:
             return None
 
+        isbn = data.get("isbn")
+        if isbn and isbn != book.isbn:
+            dup = await session.execute(select(Book).where(Book.isbn == isbn, Book.is_active == True))
+            if dup.scalar_one_or_none():
+                raise ValueError(f"A book with ISBN '{isbn}' already exists.")
+
         for key, value in data.items():
             if key != "categories":
                 setattr(book, key, value)

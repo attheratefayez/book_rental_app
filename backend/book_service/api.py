@@ -113,7 +113,10 @@ async def create_book_endpoint(body: BookCreate, user=Depends(require_role("staf
 async def update_book_endpoint(
     book_id: str, body: BookUpdate, user=Depends(require_role("staff"))
 ):
-    book = await update_book(book_id, body.model_dump(exclude_unset=True))
+    try:
+        book = await update_book(book_id, body.model_dump(exclude_unset=True))
+    except ValueError as e:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
     if not book:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Book not found")
     cats = await get_book_categories(book.id)
