@@ -1,7 +1,7 @@
 import uuid
 
-from sqlalchemy import Boolean, Column, DateTime, ForeignKey, Integer, String, Text
-from sqlalchemy.sql import func
+from sqlalchemy import Boolean, Column, DateTime, ForeignKey, Index, Integer, String, Text
+from sqlalchemy.sql import func, text
 
 from shared.database import BookRentalModelBase
 
@@ -9,10 +9,14 @@ from shared.database import BookRentalModelBase
 class Book(BookRentalModelBase):
     __tablename__ = "books"
 
+    __table_args__ = (
+        Index("ix_books_isbn_active", "isbn", unique=True, sqlite_where=text("is_active = 1")),
+    )
+
     id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
     title = Column(String(255), nullable=False, index=True)
     author = Column(String(255), nullable=False, index=True)
-    isbn = Column(String(20), unique=True, nullable=True)
+    isbn = Column(String(20), nullable=True)
     description = Column(Text, nullable=True)
     total_copies = Column(Integer, nullable=False, default=1)
     available_copies = Column(Integer, nullable=False, default=1)
