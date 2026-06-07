@@ -26,9 +26,13 @@ export function BookEdit() {
 
   const handleSave = async (data: BookFormData) => {
     if (!id) return;
-    await updateBook(id, data);
-    toast({ title: "Book updated!", variant: "success" });
-    navigate(booksList);
+    try {
+      await updateBook(id, data);
+      toast({ title: "Book updated!", variant: "success" });
+      navigate(booksList);
+    } catch {
+      toast({ title: "Failed to update book", variant: "destructive" });
+    }
   };
 
   if (isLoading) {

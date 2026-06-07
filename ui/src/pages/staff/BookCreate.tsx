@@ -10,10 +10,14 @@ export function BookCreate() {
   const location = useLocation();
   const booksList = location.pathname.startsWith("/manager") ? ROUTES.MANAGER_BOOKS : ROUTES.STAFF_BOOKS;
 
-  const handleSave = async (data: BookFormData) => {
-    await createBook(data);
-    toast({ title: "Book created!", variant: "success" });
-    navigate(booksList);
+  const handleSave = async ({ available_copies: _, ...data }: BookFormData) => {
+    try {
+      await createBook(data);
+      toast({ title: "Book created!", variant: "success" });
+      navigate(booksList);
+    } catch {
+      toast({ title: "Failed to create book", variant: "destructive" });
+    }
   };
 
   return (

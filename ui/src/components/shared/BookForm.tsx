@@ -20,6 +20,7 @@ export interface BookFormData {
   isbn: string;
   description: string;
   total_copies: number;
+  available_copies: number;
   categories: string[];
 }
 
@@ -30,6 +31,7 @@ export function BookForm({ initialData, onSave, onCancel, title, submitLabel }: 
     isbn: initialData?.isbn ?? "",
     description: initialData?.description ?? "",
     total_copies: initialData?.total_copies ?? 1,
+    available_copies: initialData?.available_copies ?? initialData?.total_copies ?? 1,
     categories: initialData?.categories.join(", ") ?? "",
   });
   const [isSaving, setIsSaving] = useState(false);
@@ -38,9 +40,13 @@ export function BookForm({ initialData, onSave, onCancel, title, submitLabel }: 
     e.preventDefault();
     setIsSaving(true);
     try {
+      const total = Number(form.total_copies);
+      let available = Number(form.available_copies);
+      if (available > total) available = total;
       await onSave({
         ...form,
-        total_copies: Number(form.total_copies),
+        total_copies: total,
+        available_copies: available,
         categories: form.categories.split(",").map((c) => c.trim()).filter(Boolean),
       });
     } finally {
@@ -79,6 +85,10 @@ export function BookForm({ initialData, onSave, onCancel, title, submitLabel }: 
               <div className="space-y-2">
                 <Label htmlFor="total_copies">Total Copies</Label>
                 <Input id="total_copies" type="number" min={1} value={form.total_copies} onChange={(e) => setForm({ ...form, total_copies: parseInt(e.target.value) || 1 })} required />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="available_copies">Available Copies</Label>
+                <Input id="available_copies" type="number" min={0} value={form.available_copies} onChange={(e) => setForm({ ...form, available_copies: parseInt(e.target.value) || 0 })} required />
               </div>
             </div>
 

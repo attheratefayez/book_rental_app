@@ -3,7 +3,7 @@ import { LayoutDashboard, Activity, Users, BookOpen, Settings, Shield } from "lu
 import { Sidebar } from "./Sidebar";
 import { useAuth } from "@/context/AuthContext";
 import { ROUTES } from "@/lib/constants";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 
 const sidebarItems = [
@@ -34,6 +34,7 @@ export function AdminLayout() {
           </div>
           <div className="flex items-center gap-4">
             <Avatar className="h-8 w-8 cursor-pointer ring-2 ring-accent" onClick={() => { logout(); navigate(ROUTES.HOME); }}>
+              <AvatarImage src={state.user?.avatar_url || undefined} />
               <AvatarFallback className="bg-accent text-accent-foreground">
                 {state.user?.full_name?.charAt(0).toUpperCase() || "A"}
               </AvatarFallback>

@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/context/AuthContext";
 import { ROUTES, ROLE_REDIRECTS } from "@/lib/constants";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -58,6 +58,7 @@ export function PublicLayout() {
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Avatar className="cursor-pointer h-9 w-9">
+                    <AvatarImage src={state.user.avatar_url || undefined} />
                     <AvatarFallback className="bg-primary text-primary-foreground text-sm">
                       {state.user.full_name.charAt(0).toUpperCase()}
                     </AvatarFallback>

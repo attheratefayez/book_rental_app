@@ -100,6 +100,24 @@ async def update_book(book_id: str, data: dict):
             if key != "categories":
                 setattr(book, key, value)
 
+        if "available_copies" in data and book.available_copies > book.total_copies:
+            book.available_copies = book.total_copies
+
+        if "categories" in data:
+            await session.execute(
+                BookCategory.__table__.delete().where(BookCategory.book_id == book_id)
+            )
+            for cat_name in data["categories"]:
+                result = await session.execute(
+                    select(Category).where(Category.name == cat_name)
+                )
+                cat = result.scalar_one_or_none()
+                if not cat:
+                    cat = Category(name=cat_name)
+                    session.add(cat)
+                    await session.flush()
+                session.add(BookCategory(book_id=book.id, category_id=cat.id))
+
         await session.commit()
         await session.refresh(book)
         return book

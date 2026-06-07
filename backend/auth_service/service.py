@@ -123,6 +123,9 @@ async def authenticate_user(email: str, password: str):
         if not user or not verify_password(password, user.password_hash):
             raise ValueError("Incorrect email or password.")
 
+        if user.is_deleted:
+            raise ValueError("This account has been deleted.")
+
         if not user.is_verified:
             raise ValueError("Email not yet verified.")
 

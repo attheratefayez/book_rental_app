@@ -21,8 +21,8 @@ export function Landing() {
   return (
     <div className="relative min-h-screen">
       <div
-        className="fixed inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?q=80&w=1920')" }}
+        className="fixed inset-0 bg-cover bg-center bg-no-repeat blur-sm"
+        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1722182877533-7378b60bf1e8?q=80&w=1920')" }}
       />
       <div className="fixed inset-0 bg-gradient-to-b from-[#0a0a0a]/92 via-[#141414]/90 to-[#0a0a0a]/95" />
       <div className="relative z-10">

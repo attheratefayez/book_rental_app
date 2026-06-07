@@ -19,6 +19,7 @@ class BookUpdate(BaseModel):
     isbn: Optional[str] = None
     description: Optional[str] = None
     total_copies: Optional[int] = None
+    available_copies: Optional[int] = None
     categories: Optional[list[str]] = None
 
 

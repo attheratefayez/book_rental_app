@@ -3,7 +3,7 @@ import { LayoutDashboard, BookOpen, ScrollText, Users, LogOut, User, Crown, User
 import { Sidebar } from "./Sidebar";
 import { useAuth } from "@/context/AuthContext";
 import { ROUTES } from "@/lib/constants";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import {
   DropdownMenu,
@@ -46,6 +46,7 @@ export function ManagerLayout() {
               <div className="flex items-center gap-3 cursor-pointer">
                 <span className="text-sm text-muted-foreground hidden sm:block">{state.user?.full_name}</span>
                 <Avatar className="h-8 w-8">
+                  <AvatarImage src={state.user?.avatar_url || undefined} />
                   <AvatarFallback className="bg-primary text-primary-foreground">
                     {state.user?.full_name?.charAt(0).toUpperCase()}
                   </AvatarFallback>

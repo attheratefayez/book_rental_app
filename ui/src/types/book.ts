@@ -27,6 +27,7 @@ export interface BookUpdateRequest {
   isbn?: string;
   description?: string;
   total_copies?: number;
+  available_copies?: number;
   categories?: string[];
 }
 
