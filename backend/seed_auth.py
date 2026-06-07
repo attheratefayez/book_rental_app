@@ -8,11 +8,11 @@ from auth_service import service as auth_service_module
 
 USERS = [
     # (id, email, password, full_name, role)
-    ("m1", "manager1@example.com", "admin123", "Alice Manager", "manager"),
-    ("m2", "manager2@example.com", "admin123", "Bob Manager", "manager"),
-    ("s1", "staff1@example.com", "staff123", "Carol Staff", "staff"),
-    ("s2", "staff2@example.com", "staff123", "Dave Staff", "staff"),
-    ("s3", "staff3@example.com", "staff123", "Eve Staff", "staff"),
+    ("manager1@bookrental.com", "admin123", "Alice Manager", "manager"),
+    ("manager2@bookrental.com", "admin123", "Bob Manager", "manager"),
+    ("staff1@bookrental.com", "staff123", "Carol Staff", "staff"),
+    ("staff2@bookrental.com", "staff123", "Dave Staff", "staff"),
+    ("staff3@bookrental.com", "staff123", "Eve Staff", "staff"),
 ]
 
 async def seed():
@@ -23,18 +23,17 @@ async def seed():
     
     async with async_session_factory() as session:
         count = 0
-        for uid, email, password, full_name, role in USERS:
+        for email, password, full_name, role in USERS:
             dup = await session.execute(select(User).where(User.email == email))
             if dup.scalar_one_or_none():
                 print(f"  Skipping existing: {email}")
                 continue
             user = User(
-                id=uid,
                 email=email,
                 password_hash=hash_password(password),
                 full_name=full_name,
                 role=role,
-                is_verified=True,
+                is_verified=True if role == "manager" else False,
                 is_deleted=False,
             )
             session.add(user)
