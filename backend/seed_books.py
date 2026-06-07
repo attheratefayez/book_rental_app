@@ -1,6 +1,7 @@
 import asyncio
 import uuid
 from sqlalchemy import select
+from shared.database import BookRentalModelBase
 from book_service.models import Book, BookCategory, Category
 from book_service import service as book_service_module
 
@@ -279,6 +280,8 @@ BOOKS = [
 async def seed():
     engine = book_service_module.engine
     async_session_factory = book_service_module.async_session_factory
+    async with engine.begin() as conn:
+        await conn.run_sync(BookRentalModelBase.metadata.create_all)
     async with async_session_factory() as session:
         cat_map = {}
         for name in CATEGORIES:
