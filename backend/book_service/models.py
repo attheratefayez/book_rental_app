@@ -16,6 +16,7 @@ class Book(BookRentalModelBase):
     description = Column(Text, nullable=True)
     total_copies = Column(Integer, nullable=False, default=1)
     available_copies = Column(Integer, nullable=False, default=1)
+    cover_url = Column(Text, nullable=True)
     version = Column(Integer, nullable=False, default=1)
     is_active = Column(Boolean, default=True)
     created_by = Column(String, nullable=True)

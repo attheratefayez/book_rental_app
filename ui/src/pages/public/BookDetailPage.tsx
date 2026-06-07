@@ -13,8 +13,6 @@ import { ROUTES } from "@/lib/constants";
 import { toast } from "@/hooks/use-toast";
 import type { Book } from "@/types/book";
 
-const COVER_BASE = "https://covers.openlibrary.org/b/isbn";
-
 export function BookDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
@@ -71,9 +69,9 @@ export function BookDetailPage() {
         <div className="md:col-span-2">
           <div className="flex items-start gap-6 mb-6">
             <div className="shrink-0 w-40 hidden sm:block">
-              {book.isbn ? (
+              {book.cover_url ? (
                 <img
-                  src={`${COVER_BASE}/${book.isbn}-L.jpg`}
+                  src={book.cover_url}
                   alt={book.title}
                   className="w-full rounded-lg shadow-md"
                   onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}

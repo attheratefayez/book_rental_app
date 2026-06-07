@@ -4,6 +4,7 @@ export interface Book {
   author: string;
   isbn: string;
   description: string;
+  cover_url?: string;
   categories: string[];
   total_copies: number;
   available_copies: number;
@@ -17,6 +18,7 @@ export interface BookCreateRequest {
   author: string;
   isbn: string;
   description: string;
+  cover_url?: string;
   total_copies: number;
   categories: string[];
 }
@@ -26,6 +28,7 @@ export interface BookUpdateRequest {
   author?: string;
   isbn?: string;
   description?: string;
+  cover_url?: string;
   total_copies?: number;
   available_copies?: number;
   categories?: string[];

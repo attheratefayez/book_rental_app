@@ -9,12 +9,10 @@ import { getBooks } from "@/api/books";
 import type { Book, BookFilters } from "@/types/book";
 import { ROUTES } from "@/lib/constants";
 
-const COVER_BASE = "https://covers.openlibrary.org/b/isbn";
-
-function BookCover({ isbn, title, className = "" }: { isbn?: string; title: string; className?: string }) {
+function BookCover({ coverUrl, title, className = "" }: { coverUrl?: string; title: string; className?: string }) {
   const [error, setError] = useState(false);
 
-  if (!isbn || error) {
+  if (!coverUrl || error) {
     return (
       <div className={`${className} bg-muted flex items-center justify-center rounded-lg`}>
         <ImageIcon className="h-8 w-8 text-muted-foreground/50" />
@@ -24,7 +22,7 @@ function BookCover({ isbn, title, className = "" }: { isbn?: string; title: stri
 
   return (
     <img
-      src={`${COVER_BASE}/${isbn}-M.jpg`}
+      src={coverUrl}
       alt={title}
       className={`${className} object-cover rounded-lg`}
       onError={() => setError(true)}
@@ -107,7 +105,7 @@ export function BookListPage() {
             {books.map((book) => (
               <Link key={book.id} to={`${ROUTES.BOOKS}/${book.id}`}>
                 <Card className="h-full hover:shadow-lg transition-shadow border-0 bg-card cursor-pointer overflow-hidden">
-                  <BookCover isbn={book.isbn} title={book.title} className="w-full h-48" />
+                  <BookCover coverUrl={book.cover_url} title={book.title} className="w-full h-48" />
                   <CardContent className="p-4">
                     <h3 className="font-semibold text-base mb-0.5 line-clamp-1">{book.title}</h3>
                     <p className="text-sm text-muted-foreground mb-2">{book.author}</p>

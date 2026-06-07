@@ -18,6 +18,7 @@ export interface BookFormData {
   title: string;
   author: string;
   isbn: string;
+  cover_url?: string;
   description: string;
   total_copies: number;
   available_copies: number;
@@ -29,6 +30,7 @@ export function BookForm({ initialData, onSave, onCancel, title, submitLabel }: 
     title: initialData?.title ?? "",
     author: initialData?.author ?? "",
     isbn: initialData?.isbn ?? "",
+    cover_url: initialData?.cover_url ?? "",
     description: initialData?.description ?? "",
     total_copies: initialData?.total_copies ?? 1,
     available_copies: initialData?.available_copies ?? initialData?.total_copies ?? 1,
@@ -47,6 +49,7 @@ export function BookForm({ initialData, onSave, onCancel, title, submitLabel }: 
         ...form,
         total_copies: total,
         available_copies: available,
+        cover_url: form.cover_url || undefined,
         categories: form.categories.split(",").map((c) => c.trim()).filter(Boolean),
       });
     } finally {
@@ -81,6 +84,10 @@ export function BookForm({ initialData, onSave, onCancel, title, submitLabel }: 
               <div className="space-y-2">
                 <Label htmlFor="isbn">ISBN</Label>
                 <Input id="isbn" value={form.isbn} onChange={(e) => setForm({ ...form, isbn: e.target.value })} />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="cover_url">Cover Image URL</Label>
+                <Input id="cover_url" value={form.cover_url} onChange={(e) => setForm({ ...form, cover_url: e.target.value })} />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="total_copies">Total Copies</Label>

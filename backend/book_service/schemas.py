@@ -9,6 +9,7 @@ class BookCreate(BaseModel):
     author: str
     isbn: Optional[str] = None
     description: Optional[str] = None
+    cover_url: Optional[str] = None
     total_copies: int = 1
     categories: list[str] = []
 
@@ -18,6 +19,7 @@ class BookUpdate(BaseModel):
     author: Optional[str] = None
     isbn: Optional[str] = None
     description: Optional[str] = None
+    cover_url: Optional[str] = None
     total_copies: Optional[int] = None
     available_copies: Optional[int] = None
     categories: Optional[list[str]] = None
@@ -29,6 +31,7 @@ class BookResponse(BaseModel):
     author: str
     isbn: Optional[str] = None
     description: Optional[str] = None
+    cover_url: Optional[str] = None
     total_copies: int
     available_copies: int
     categories: list[str] = []
