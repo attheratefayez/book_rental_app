@@ -1,12 +1,12 @@
 from datetime import datetime, timedelta, timezone
 
 from fastapi import HTTPException, status
-from sqlalchemy import select
+from sqlalchemy import func, select
 
 from auth_service.models import User
 from auth_service.service import suspend_user, unsuspend_user
 from book_service.models import Book
-from rental_service.models import Rental
+from rental_service.models import FinePayment, Rental
 from shared.config import settings
 from shared.database import create_async_session_factory, create_engine
 
@@ -29,6 +29,13 @@ async def get_book_title(book_id: str) -> str | None:
         return row[0] if row else None
 
 
+async def get_user_name(user_id: str) -> str | None:
+    async with auth_session_factory() as session:
+        result = await session.execute(select(User.full_name).where(User.id == user_id))
+        row = result.one_or_none()
+        return row[0] if row else None
+
+
 async def get_active_overdue_count(user_id: str) -> int:
     async with async_session_factory() as session:
         result = await session.execute(
@@ -39,6 +46,46 @@ async def get_active_overdue_count(user_id: str) -> int:
             )
         )
         return len(result.scalars().all())
+
+
+async def get_active_rental_count(user_id: str) -> int:
+    async with async_session_factory() as session:
+        result = await session.execute(
+            select(func.count(Rental.id)).where(
+                Rental.user_id == user_id,
+                Rental.status == "active",
+            )
+        )
+        return result.scalar() or 0
+
+
+async def get_unpaid_fines_total(user_id: str) -> float:
+    async with async_session_factory() as session:
+        result = await session.execute(
+            select(func.coalesce(func.sum(Rental.fine), 0)).where(
+                Rental.user_id == user_id,
+                Rental.status == "returned",
+                Rental.fine > 0,
+                Rental.fine_paid == False,
+            )
+        )
+        return round(result.scalar() or 0, 2)
+
+
+async def check_rental_eligibility(user_id: str) -> tuple[bool, str]:
+    active = await get_active_rental_count(user_id)
+    if active >= 3:
+        return False, f"You already have {active} active rentals (max 3)."
+
+    overdue = await get_active_overdue_count(user_id)
+    if overdue > 0:
+        return False, "You have overdue books. Return them before renting again."
+
+    unpaid = await get_unpaid_fines_total(user_id)
+    if unpaid > 0:
+        return False, f"You have ${unpaid:.2f} in unpaid fines. Pay them before renting again."
+
+    return True, ""
 
 
 async def calculate_and_update_fines(user_id: str) -> dict[str, float]:
@@ -81,6 +128,9 @@ async def check_and_update_suspension(user_id: str) -> bool:
 
 
 async def rent_book(user_id: str, book_id: str, days: int) -> Rental:
+    can_rent, reason = await check_rental_eligibility(user_id)
+    if not can_rent:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=reason)
 
     async with auth_session_factory() as session:
         user = await session.get(User, user_id)
@@ -161,6 +211,44 @@ async def return_book(rental_id: str, processed_by: str) -> Rental | None:
     return rental
 
 
+async def pay_fine(rental_id: str, paid_by: str, notes: str = "") -> FinePayment:
+    async with async_session_factory() as session:
+        rental = await session.get(Rental, rental_id)
+        if not rental:
+            raise HTTPException(status_code=404, detail="Rental not found")
+        if rental.fine <= 0:
+            raise HTTPException(status_code=400, detail="No fine to pay")
+        if rental.fine_paid:
+            raise HTTPException(status_code=400, detail="Fine already paid")
+
+        payment = FinePayment(
+            rental_id=rental_id,
+            amount=rental.fine,
+            paid_by=paid_by,
+            notes=notes,
+        )
+        session.add(payment)
+
+        rental.fine_paid = True
+        rental.fine_paid_by = paid_by
+        rental.fine_paid_at = utcnow()
+
+        await session.commit()
+        await session.refresh(payment)
+        return payment
+
+
+async def get_unpaid_fines() -> list[Rental]:
+    async with async_session_factory() as session:
+        result = await session.execute(
+            select(Rental).where(
+                Rental.fine > 0,
+                Rental.fine_paid == False,
+            ).order_by(Rental.returned_at.desc())
+        )
+        return list(result.scalars().all())
+
+
 async def get_user_rentals(user_id: str) -> list[Rental]:
     async with async_session_factory() as session:
         result = await session.execute(
@@ -191,4 +279,18 @@ async def get_overdue_rentals() -> list[Rental]:
                 Rental.status == "active", Rental.due_at < utcnow()
             )
         )
+        return list(result.scalars().all())
+
+
+async def get_fines(
+    paid: bool | None = None,
+    user_id: str | None = None,
+) -> list[Rental]:
+    async with async_session_factory() as session:
+        query = select(Rental).where(Rental.fine > 0).order_by(Rental.returned_at.desc().nullslast(), Rental.due_at.desc())
+        if paid is not None:
+            query = query.where(Rental.fine_paid == paid)
+        if user_id:
+            query = query.where(Rental.user_id == user_id)
+        result = await session.execute(query)
         return list(result.scalars().all())
