@@ -14,6 +14,7 @@ async def list_books(
     author: str | None = None,
     category: str | None = None,
     available: bool | None = None,
+    isbn: str | None = None,
     page: int = 1,
     per_page: int = 20,
 ):
@@ -33,6 +34,8 @@ async def list_books(
             query = query.join(BookCategory).join(Category).where(Category.name == category)
         if available:
             query = query.where(Book.available_copies > 0)
+        if isbn:
+            query = query.where(Book.isbn == isbn)
 
         total = await session.scalar(
             select(func.count()).select_from(query.subquery())

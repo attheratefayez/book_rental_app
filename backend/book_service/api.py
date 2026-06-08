@@ -39,10 +39,11 @@ async def list_books_endpoint(
     author: str | None = None,
     category: str | None = None,
     available: bool | None = None,
+    isbn: str | None = None,
     page: int = 1,
     per_page: int = 20,
 ):
-    books, total = await list_books(search, author, category, available, page, per_page)
+    books, total = await list_books(search, author, category, available, isbn, page, per_page)
 
     items = []
     for book in books:
