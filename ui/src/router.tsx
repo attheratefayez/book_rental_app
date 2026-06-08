@@ -23,6 +23,7 @@ import { BooksManage } from "@/pages/staff/BooksManage";
 import { BookCreate } from "@/pages/staff/BookCreate";
 import { BookEdit } from "@/pages/staff/BookEdit";
 import { RentalsManage } from "@/pages/staff/RentalsManage";
+import { FinesList } from "@/pages/staff/FinesList";
 
 import { ManagerDashboard } from "@/pages/manager/Dashboard";
 import { StaffManage } from "@/pages/manager/StaffManage";
@@ -32,6 +33,8 @@ import { Profile } from "@/pages/shared/Profile";
 import { AdminDashboard } from "@/pages/admin/Dashboard";
 import { UserRentals } from "@/pages/admin/UserRentals";
 import { ConfigPage } from "@/pages/admin/ConfigPage";
+
+import { Kiosk } from "@/pages/kiosk/Kiosk";
 
 export const router = createBrowserRouter([
   // Public routes
@@ -82,6 +85,7 @@ export const router = createBrowserRouter([
           { path: ROUTES.STAFF_BOOKS_NEW, element: <BookCreate /> },
           { path: ROUTES.STAFF_BOOKS_EDIT, element: <BookEdit /> },
           { path: ROUTES.STAFF_RENTALS, element: <RentalsManage /> },
+          { path: ROUTES.STAFF_FINES, element: <FinesList /> },
         ],
       },
     ],
@@ -100,6 +104,7 @@ export const router = createBrowserRouter([
           { path: ROUTES.MANAGER_BOOKS_NEW, element: <BookCreate /> },
           { path: ROUTES.MANAGER_BOOKS_EDIT, element: <BookEdit /> },
           { path: ROUTES.MANAGER_RENTALS, element: <RentalsManage /> },
+          { path: ROUTES.MANAGER_FINES, element: <FinesList /> },
           { path: ROUTES.MANAGER_STAFF, element: <StaffManage /> },
           { path: ROUTES.MANAGER_USERS, element: <UserManage /> },
           { path: ROUTES.MANAGER_USER_RENTALS, element: <UserRentals /> },
@@ -120,6 +125,7 @@ export const router = createBrowserRouter([
           { path: ROUTES.ADMIN_BOOKS_NEW, element: <BookCreate /> },
           { path: ROUTES.ADMIN_BOOKS_EDIT, element: <BookEdit /> },
           { path: ROUTES.ADMIN_RENTALS, element: <RentalsManage /> },
+          { path: ROUTES.ADMIN_FINES, element: <FinesList /> },
           { path: ROUTES.ADMIN_USERS, element: <UserManage /> },
           { path: ROUTES.ADMIN_STAFF, element: <StaffManage /> },
           { path: ROUTES.ADMIN_PROFILE, element: <Profile /> },
@@ -127,6 +133,14 @@ export const router = createBrowserRouter([
           { path: ROUTES.ADMIN_USER_RENTALS, element: <UserRentals /> },
         ],
       },
+    ],
+  },
+
+  // Kiosk (all authenticated users)
+  {
+    element: <ProtectedRoute allowedRoles={[ROLES.USER, ROLES.STAFF, ROLES.MANAGER, ROLES.ADMIN]} />,
+    children: [
+      { path: ROUTES.KIOSK, element: <Kiosk /> },
     ],
   },
 

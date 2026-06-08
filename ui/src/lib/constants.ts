@@ -28,6 +28,7 @@ export const ROUTES = {
   STAFF_BOOKS_NEW: "/staff/books/new",
   STAFF_BOOKS_EDIT: "/staff/books/:id/edit",
   STAFF_RENTALS: "/staff/rentals",
+  STAFF_FINES: "/staff/fines",
 
   // Manager
   MANAGER_DASHBOARD: "/manager/dashboard",
@@ -36,6 +37,7 @@ export const ROUTES = {
   MANAGER_BOOKS_NEW: "/manager/books/new",
   MANAGER_BOOKS_EDIT: "/manager/books/:id/edit",
   MANAGER_RENTALS: "/manager/rentals",
+  MANAGER_FINES: "/manager/fines",
   MANAGER_STAFF: "/manager/staff",
   MANAGER_USERS: "/manager/users",
   MANAGER_USER_RENTALS: "/manager/users/:userId/rentals",
@@ -46,11 +48,15 @@ export const ROUTES = {
   ADMIN_BOOKS_NEW: "/admin/books/new",
   ADMIN_BOOKS_EDIT: "/admin/books/:id/edit",
   ADMIN_RENTALS: "/admin/rentals",
+  ADMIN_FINES: "/admin/fines",
   ADMIN_USERS: "/admin/users",
   ADMIN_STAFF: "/admin/staff",
   ADMIN_PROFILE: "/admin/profile",
   ADMIN_CONFIG: "/admin/config",
   ADMIN_USER_RENTALS: "/admin/users/:userId/rentals",
+
+  // Kiosk (all authenticated users)
+  KIOSK: "/kiosk",
 } as const;
 
 export const ROLE_REDIRECTS: Record<string, string> = {

@@ -1,5 +1,5 @@
 import { Outlet, useNavigate } from "react-router-dom";
-import { LayoutDashboard, BookOpen, ScrollText, Users, LogOut, User, Crown, UserCircle, UserCog } from "lucide-react";
+import { LayoutDashboard, BookOpen, ScrollText, Users, LogOut, User, Crown, UserCircle, UserCog, DollarSign } from "lucide-react";
 import { Sidebar } from "./Sidebar";
 import { useAuth } from "@/context/AuthContext";
 import { ROUTES } from "@/lib/constants";
@@ -18,6 +18,7 @@ const sidebarItems = [
   { label: "Dashboard", href: ROUTES.MANAGER_DASHBOARD, icon: LayoutDashboard },
   { label: "Books", href: ROUTES.MANAGER_BOOKS, icon: BookOpen },
   { label: "Rentals", href: ROUTES.MANAGER_RENTALS, icon: ScrollText },
+  { label: "Fines", href: ROUTES.MANAGER_FINES, icon: DollarSign },
   { label: "Staff", href: ROUTES.MANAGER_STAFF, icon: Users },
   { label: "Users", href: ROUTES.MANAGER_USERS, icon: UserCog },
   { label: "Profile", href: ROUTES.MANAGER_PROFILE, icon: UserCircle },
