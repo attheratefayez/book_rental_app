@@ -8,6 +8,7 @@ from book_service.api import router as book_router, init_db as init_books_db
 from rental_service.api import router as rental_router, init_db as init_rentals_db
 from staff_service.api import router as staff_router
 from users_service.api import router as users_router
+from config_service.api import router as config_router
 
 
 @asynccontextmanager
@@ -28,6 +29,7 @@ app.include_router(router=book_router)
 app.include_router(router=rental_router)
 app.include_router(router=staff_router)
 app.include_router(router=users_router)
+app.include_router(router=config_router)
 
 
 UPLOAD_DIR = Path(__file__).parent / "uploads"
