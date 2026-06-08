@@ -28,6 +28,8 @@ The frontend is served by Nginx on port `80`. All `/api/*` requests proxy to the
 | Books | `databases/books.db` | books, categories, book_categories |
 | Rentals | `databases/rentals.db` | rentals |
 | Staff | (uses auth.db) | users (role=staff) |
+| Users | (uses auth.db) | users (role=user) |
+| Notifications | (in-memory / Redis pub/sub) | — |
 
 ## Tech Stack
 
@@ -66,6 +68,8 @@ The frontend is served by Nginx on port `80`. All `/api/*` requests proxy to the
 | **Manager** | Manage staff accounts, extended dashboard |
 | **Admin** | Standalone dark-themed system panel |
 
+Suspended users (≥3 overdue books) cannot rent but can log in, view fines, and return books. A $1/day fine accrues per overdue book.
+
 All roles share the same login page; redirect happens server-side.
 
 ## Quick Start
@@ -101,6 +105,31 @@ npm run dev      # :5173, proxies /api → :8000
 ```
 
 Open `http://localhost:5173` in the browser. The Vite dev server proxies `/api/*` to `http://localhost:8000`.
+
+### Seeding Test Data
+
+```bash
+# Stop backend first (seed scripts need exclusive DB access)
+docker compose stop backend
+
+# Seed 5 users (2 managers, 3 staff)
+docker compose run --rm backend uv run /app/seed_auth.py
+
+# Seed ~300 books from Open Library API (20 categories)
+docker compose run --rm backend uv run /app/seed_books.py
+
+docker compose start backend
+```
+
+| Email | Password | Role |
+|-------|----------|------|
+| `manager1@bookrental.com` | `admin123` | Manager |
+| `manager2@bookrental.com` | `admin123` | Manager |
+| `staff1@bookrental.com` | `staff123` | Staff |
+| `staff2@bookrental.com` | `staff123` | Staff |
+| `staff3@bookrental.com` | `staff123` | Staff |
+
+All seeded users have `is_verified=true` (no SMTP configured).
 
 ## Routes
 
@@ -148,9 +177,12 @@ Open `http://localhost:5173` in the browser. The Vite dev server proxies `/api/*
 | POST | `/auth/login` | — | Login (returns JWT) |
 | POST | `/auth/refresh` | — | Refresh access token |
 | GET | `/auth/me` | JWT | Current user profile |
+| PUT | `/auth/me` | JWT | Update profile |
+| POST | `/auth/me/avatar` | JWT | Upload avatar image |
 | POST | `/auth/verify_email` | — | Verify email token |
 | POST | `/staff` | manager | Create staff account |
 | GET | `/staff` | manager | List staff accounts |
+| PUT | `/staff/{id}` | manager | Update staff |
 | DELETE | `/staff/{id}` | manager | Deactivate staff |
 | GET | `/books` | JWT | List/search books |
 | GET | `/books/{id}` | JWT | Book detail |
@@ -159,7 +191,7 @@ Open `http://localhost:5173` in the browser. The Vite dev server proxies `/api/*
 | DELETE | `/books/{id}` | staff | Soft-delete book |
 | POST | `/rentals` | JWT | Rent a book |
 | GET | `/rentals/my` | JWT | User's rentals |
-| GET | `/rentals` | staff | All rentals |
+| GET | `/rentals` | staff | All rentals (supports `?overdue=true`) |
 | PUT | `/rentals/{id}/return` | staff | Process return |
 
 ## Auth Flow
@@ -189,8 +221,12 @@ book_rental_app/
 │   ├── shared/              # DB engine, JWT auth, config
 │   ├── auth_service/        # User registration, login, JWT
 │   ├── book_service/        # Book CRUD, categories
-│   ├── rental_service/      # Rent, return, queries
-│   └── staff_service/       # Staff account management
+│   ├── rental_service/      # Rent, return, queries, fines, suspension
+│   ├── staff_service/       # Staff account management
+│   ├── users_service/       # User management
+│   ├── notification_service/ # Redis pub/sub email notifications
+│   ├── seed_auth.py         # Seed 2 managers + 3 staff
+│   └── seed_books.py        # Fetch 300 books from Open Library API
 └── ui/
     ├── Dockerfile           # Multi-stage Node → Nginx
     ├── nginx.conf           # Proxy /api/* → backend:8000
