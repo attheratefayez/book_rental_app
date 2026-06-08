@@ -1,21 +1,40 @@
 import { useEffect, useState } from "react";
 import { BookOpen, DollarSign, Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { getMyRentals } from "@/api/rentals";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { getMyRentals, payFine } from "@/api/rentals";
 import type { Rental } from "@/types/rental";
 import { toast } from "@/hooks/use-toast";
 
 export function MyRentals() {
   const [rentals, setRentals] = useState<Rental[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [payingId, setPayingId] = useState<string | null>(null);
+  const [payNotes, setPayNotes] = useState("");
 
-  useEffect(() => {
+  const fetchRentals = () => {
     getMyRentals()
       .then((res) => setRentals(res.items))
       .catch(() => toast({ title: "Failed to load rentals", variant: "destructive" }))
       .finally(() => setIsLoading(false));
-  }, []);
+  };
+
+  useEffect(() => { fetchRentals(); }, []);
+
+  const handlePay = async (rental: Rental) => {
+    try {
+      await payFine(rental.id, payNotes);
+      toast({ title: "Fine paid!", description: `$${rental.fine.toFixed(2)} paid for "${rental.book_title}".`, variant: "success" });
+      setPayingId(null);
+      setPayNotes("");
+      fetchRentals();
+    } catch {
+      toast({ title: "Failed to process payment", variant: "destructive" });
+    }
+  };
 
   if (isLoading) {
     return (
@@ -78,6 +97,42 @@ export function MyRentals() {
                       </Badge>
                     )}
                     {statusBadge(rental.status)}
+                    {rental.status === "returned" && rental.fine > 0 && !rental.fine_paid && (
+                      <Dialog open={payingId === rental.id} onOpenChange={(open) => { setPayingId(open ? rental.id : null); if (!open) setPayNotes(""); }}>
+                        <DialogTrigger asChild>
+                          <Button size="sm" variant="outline" className="text-yellow-400 border-yellow-400/50">
+                            Pay
+                          </Button>
+                        </DialogTrigger>
+                        <DialogContent>
+                          <DialogHeader>
+                            <DialogTitle>Pay Fine</DialogTitle>
+                            <DialogDescription>
+                              Pay fine for "{rental.book_title}".
+                            </DialogDescription>
+                          </DialogHeader>
+                          <div className="space-y-4 py-4">
+                            <div className="flex items-center gap-2 text-lg font-semibold">
+                              <DollarSign className="h-5 w-5 text-yellow-400" />
+                              ${rental.fine.toFixed(2)}
+                            </div>
+                            <Input
+                              placeholder="Payment notes (optional)"
+                              value={payNotes}
+                              onChange={(e) => setPayNotes(e.target.value)}
+                            />
+                          </div>
+                          <DialogFooter>
+                            <Button variant="outline" onClick={() => { setPayingId(null); setPayNotes(""); }}>
+                              Cancel
+                            </Button>
+                            <Button onClick={() => handlePay(rental)}>
+                              Confirm Payment
+                            </Button>
+                          </DialogFooter>
+                        </DialogContent>
+                      </Dialog>
+                    )}
                   </div>
                 </div>
               ))}
