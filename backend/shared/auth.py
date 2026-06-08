@@ -6,7 +6,7 @@ from shared.config import settings
 
 security = HTTPBearer()
 
-ROLE_HIERARCHY = {"user": 0, "staff": 1, "manager": 2}
+ROLE_HIERARCHY = {"user": 0, "staff": 1, "manager": 2, "admin": 3}
 
 
 async def get_current_user(

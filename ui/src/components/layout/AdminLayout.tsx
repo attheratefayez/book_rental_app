@@ -1,5 +1,5 @@
 import { Outlet, useNavigate } from "react-router-dom";
-import { LayoutDashboard, Activity, Users, BookOpen, Settings, Shield } from "lucide-react";
+import { LayoutDashboard, Shield } from "lucide-react";
 import { Sidebar } from "./Sidebar";
 import { useAuth } from "@/context/AuthContext";
 import { ROUTES } from "@/lib/constants";
@@ -8,10 +8,6 @@ import { Badge } from "@/components/ui/badge";
 
 const sidebarItems = [
   { label: "Overview", href: ROUTES.ADMIN, icon: LayoutDashboard },
-  { label: "Monitoring", href: "/admin/monitoring", icon: Activity },
-  { label: "Users", href: "/admin/users", icon: Users },
-  { label: "Books", href: "/admin/books", icon: BookOpen },
-  { label: "Settings", href: "/admin/settings", icon: Settings },
 ];
 
 export function AdminLayout() {
