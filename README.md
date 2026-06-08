@@ -29,6 +29,7 @@ The frontend is served by Nginx on port `80`. All `/api/*` requests proxy to the
 | Rentals | `databases/rentals.db` | rentals |
 | Staff | (uses auth.db) | users (role=staff) |
 | Users | (uses auth.db) | users (role=user) |
+| Config | (in-memory) | settings from shared/config.py |
 | Notifications | (in-memory / Redis pub/sub) | — |
 
 ## Tech Stack
@@ -65,10 +66,10 @@ The frontend is served by Nginx on port `80`. All `/api/*` requests proxy to the
 |------|--------|
 | **User** | Browse books, rent (verified users), view own rentals |
 | **Staff** | CRUD books, process returns, view all rentals |
-| **Manager** | Manage staff accounts, extended dashboard |
-| **Admin** | Standalone dark-themed system panel |
+| **Manager** | Manage staff accounts, manage users, user dashboard |
+| **Admin** | Full access to all features: books, rentals, users, staff, config, dark-themed panel |
 
-Suspended users (≥3 overdue books) cannot rent but can log in, view fines, and return books. A $1/day fine accrues per overdue book.
+Suspended users (≥3 overdue books) cannot rent but can log in, view fines, and return books. A $1/day fine accrues per overdue book. Admin can manually suspend/unsuspend any user or staff member.
 
 All roles share the same login page; redirect happens server-side.
 
@@ -163,12 +164,28 @@ All seeded users have `is_verified=true` (no SMTP configured).
 | Path | Description |
 |------|-------------|
 | `/manager/dashboard` | Dashboard with staff count |
-| `/manager/staff` | Create/deactivate staff accounts |
+| `/manager/profile` | Edit own profile and avatar |
+| `/manager/books` | Book CRUD table |
+| `/manager/books/new` | Create book |
+| `/manager/books/:id/edit` | Edit book |
+| `/manager/rentals` | All rentals + return processing |
+| `/manager/staff` | Create/edit/deactivate staff, suspend/unsuspend |
+| `/manager/users` | Manage users, edit details, toggle verified |
+| `/manager/users/:userId/rentals` | View a user's rental history |
 
 ### Admin (`role: admin`)
 | Path | Description |
 |------|-------------|
-| `/admin` | Dark-themed system panel |
+| `/admin` | System overview with revenue, return rate |
+| `/admin/books` | Full book CRUD |
+| `/admin/books/new` | Create book |
+| `/admin/books/:id/edit` | Edit book |
+| `/admin/rentals` | All rentals + return processing |
+| `/admin/users` | User management, suspend, promote role, view rentals |
+| `/admin/staff` | Staff management, suspend, deactivate |
+| `/admin/profile` | Edit own profile and avatar |
+| `/admin/config` | View system configuration |
+| `/admin/users/:userId/rentals` | View a user's rental history |
 
 ## API Endpoints
 
@@ -185,6 +202,12 @@ All seeded users have `is_verified=true` (no SMTP configured).
 | GET | `/staff` | manager | List staff accounts |
 | PUT | `/staff/{id}` | manager | Update staff |
 | DELETE | `/staff/{id}` | manager | Deactivate staff |
+| GET | `/users` | manager | List users |
+| PUT | `/users/{id}` | manager | Update user (name, email, password, verified) |
+| POST | `/users/{id}/suspend` | manager | Suspend a user or staff |
+| POST | `/users/{id}/unsuspend` | manager | Unsuspend a user or staff |
+| PUT | `/users/{id}/role` | admin | Change user's role (user/staff/manager) |
+| GET | `/config` | admin | Read system settings (fine rate, thresholds) |
 | GET | `/books` | JWT | List/search books |
 | GET | `/books/{id}` | JWT | Book detail |
 | POST | `/books` | staff | Create book |
@@ -225,6 +248,7 @@ book_rental_app/
 │   ├── rental_service/      # Rent, return, queries, fines, suspension
 │   ├── staff_service/       # Staff account management
 │   ├── users_service/       # User management
+│   ├── config_service/     # System config read endpoint
 │   ├── notification_service/ # Redis pub/sub email notifications
 │   ├── seed_auth.py         # Seed 2 managers + 3 staff
 │   └── seed_books.py        # Fetch 300 books from Open Library API
