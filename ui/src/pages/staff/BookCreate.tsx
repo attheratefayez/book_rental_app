@@ -8,7 +8,7 @@ import { toast } from "@/hooks/use-toast";
 export function BookCreate() {
   const navigate = useNavigate();
   const location = useLocation();
-  const booksList = location.pathname.startsWith("/manager") ? ROUTES.MANAGER_BOOKS : ROUTES.STAFF_BOOKS;
+  const booksList = location.pathname.startsWith("/admin") ? ROUTES.ADMIN_BOOKS : location.pathname.startsWith("/manager") ? ROUTES.MANAGER_BOOKS : ROUTES.STAFF_BOOKS;
 
   const handleSave = async ({ available_copies: _, ...data }: BookFormData) => {
     try {

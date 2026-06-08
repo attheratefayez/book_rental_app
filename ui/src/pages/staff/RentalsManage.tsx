@@ -18,7 +18,13 @@ export function RentalsManage() {
   const fetchRentals = () => {
     setIsLoading(true);
     const filters: RentalFilters = {};
-    if (statusFilter && statusFilter !== "all") filters.status = statusFilter as Rental["status"];
+    if (statusFilter && statusFilter !== "all") {
+      if (statusFilter === "overdue") {
+        filters.overdue = true;
+      } else {
+        filters.status = statusFilter as Rental["status"];
+      }
+    }
 
     getAllRentals(filters)
       .then((res) => setRentals(res.items))

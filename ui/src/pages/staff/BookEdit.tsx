@@ -12,7 +12,7 @@ export function BookEdit() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const location = useLocation();
-  const booksList = location.pathname.startsWith("/manager") ? ROUTES.MANAGER_BOOKS : ROUTES.STAFF_BOOKS;
+  const booksList = location.pathname.startsWith("/admin") ? ROUTES.ADMIN_BOOKS : location.pathname.startsWith("/manager") ? ROUTES.MANAGER_BOOKS : ROUTES.STAFF_BOOKS;
   const [book, setBook] = useState<Book | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
