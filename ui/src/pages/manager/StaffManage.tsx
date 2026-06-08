@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { Loader2, Trash2, UserPlus, Pencil } from "lucide-react";
+import { Loader2, Trash2, UserPlus, Pencil, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import {
   Table,
   TableBody,
@@ -22,6 +23,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { getStaffList, createStaff, updateStaff, deactivateStaff } from "@/api/staff";
+import { suspendUser, unsuspendUser } from "@/api/users";
 import { toast } from "@/hooks/use-toast";
 import type { StaffMember, CreateStaffRequest } from "@/types/staff";
 
@@ -39,14 +41,14 @@ export function StaffManage() {
   });
   const [isCreating, setIsCreating] = useState(false);
   const [editTarget, setEditTarget] = useState<StaffMember | null>(null);
-  const [editForm, setEditForm] = useState({ full_name: "", email: "", password: "" });
+  const [editForm, setEditForm] = useState({ full_name: "", email: "", password: "", is_verified: false });
   const [isSavingEdit, setIsSavingEdit] = useState(false);
 
   const fetchStaff = () => {
     setIsLoading(true);
     getStaffList()
       .then((list) => setStaff(list))
-      .catch(() => {})
+      .catch(() => toast({ title: "Failed to load staff", variant: "destructive" }))
       .finally(() => setIsLoading(false));
   };
 
@@ -105,17 +107,18 @@ export function StaffManage() {
 
   const openEdit = (member: StaffMember) => {
     setEditTarget(member);
-    setEditForm({ full_name: member.full_name, email: member.email, password: "" });
+    setEditForm({ full_name: member.full_name, email: member.email, password: "", is_verified: member.is_verified });
   };
 
   const handleEditSave = async () => {
     if (!editTarget) return;
     setIsSavingEdit(true);
     try {
-      const data: Record<string, string> = {};
+      const data: Record<string, unknown> = {};
       if (editForm.full_name !== editTarget.full_name) data.full_name = editForm.full_name;
       if (editForm.email !== editTarget.email) data.email = editForm.email;
       if (editForm.password) data.password = editForm.password;
+      if (editForm.is_verified !== editTarget.is_verified) data.is_verified = editForm.is_verified;
       await updateStaff(editTarget.id, data);
       toast({ title: "Staff updated!", variant: "success" });
       setEditTarget(null);
@@ -124,6 +127,23 @@ export function StaffManage() {
       toast({ title: "Failed to update", description: err.response?.data?.detail || "Error", variant: "destructive" });
     } finally {
       setIsSavingEdit(false);
+    }
+  };
+
+  const handleSuspend = async (member: StaffMember) => {
+    const action = member.is_suspended ? "unsuspend" : "suspend";
+    if (!confirm(`${action === "suspend" ? "Suspend" : "Unsuspend"} ${member.full_name}?`)) return;
+    try {
+      if (member.is_suspended) {
+        await unsuspendUser(member.id);
+        toast({ title: "Staff unsuspended", variant: "success" });
+      } else {
+        await suspendUser(member.id);
+        toast({ title: "Staff suspended", variant: "success" });
+      }
+      fetchStaff();
+    } catch {
+      toast({ title: `Failed to ${action}`, variant: "destructive" });
     }
   };
 
@@ -197,20 +217,21 @@ export function StaffManage() {
               <TableHead>Name</TableHead>
               <TableHead>Email</TableHead>
               <TableHead>Status</TableHead>
+              <TableHead>Suspended</TableHead>
               <TableHead>Created</TableHead>
-              <TableHead className="w-24">Actions</TableHead>
+              <TableHead className="w-28">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {isLoading ? (
               <TableRow>
-                <TableCell colSpan={5} className="text-center py-10">
+                <TableCell colSpan={6} className="text-center py-10">
                   <Loader2 className="h-6 w-6 animate-spin mx-auto text-primary" />
                 </TableCell>
               </TableRow>
             ) : staff.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={5} className="text-center py-10 text-muted-foreground">
+                <TableCell colSpan={6} className="text-center py-10 text-muted-foreground">
                   No staff members yet.
                 </TableCell>
               </TableRow>
@@ -224,13 +245,24 @@ export function StaffManage() {
                       {member.is_verified ? "Active" : "Pending"}
                     </Badge>
                   </TableCell>
+                  <TableCell>
+                    {member.is_suspended ? (
+                      <Badge variant="destructive" className="text-xs">Suspended</Badge>
+                    ) : (
+                      <span className="text-muted-foreground text-sm">-</span>
+                    )}
+                  </TableCell>
                   <TableCell className="text-sm">{new Date(member.created_at).toLocaleDateString()}</TableCell>
                   <TableCell>
                     <div className="flex items-center gap-1">
-                      <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => openEdit(member)}>
+                      <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => openEdit(member)} title="Edit">
                         <Pencil className="h-4 w-4" />
                       </Button>
-                      <Button variant="ghost" size="icon" className="h-8 w-8 text-red-500" onClick={() => handleDelete(member.id, member.full_name)}>
+                      <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleSuspend(member)}
+                        title={member.is_suspended ? "Unsuspend" : "Suspend"}>
+                        <Shield className="h-4 w-4" />
+                      </Button>
+                      <Button variant="ghost" size="icon" className="h-8 w-8 text-red-500" onClick={() => handleDelete(member.id, member.full_name)} title="Deactivate">
                         <Trash2 className="h-4 w-4" />
                       </Button>
                     </div>
@@ -260,6 +292,14 @@ export function StaffManage() {
             <div className="space-y-2">
               <Label htmlFor="se_password">New Password (leave blank to keep)</Label>
               <Input id="se_password" type="password" value={editForm.password} onChange={(e) => setEditForm({ ...editForm, password: e.target.value })} />
+            </div>
+            <div className="flex items-center gap-3">
+              <Switch
+                id="se_verified"
+                checked={editForm.is_verified}
+                onCheckedChange={(v: boolean) => setEditForm({ ...editForm, is_verified: v })}
+              />
+              <Label htmlFor="se_verified">Email Verified</Label>
             </div>
           </div>
           <DialogFooter>
