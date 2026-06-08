@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { BookOpen, ScrollText, TrendingUp, AlertCircle } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getBooks } from "@/api/books";
 import { getAllRentals } from "@/api/rentals";
+import { ROUTES } from "@/lib/constants";
 import { toast } from "@/hooks/use-toast";
 
 export function StaffDashboard() {
+  const navigate = useNavigate();
   const [stats, setStats] = useState({ books: 0, rentals: 0, active: 0, overdue: 0 });
 
   useEffect(() => {
@@ -63,17 +66,17 @@ export function StaffDashboard() {
           <CardTitle className="text-lg">Quick Actions</CardTitle>
         </CardHeader>
         <CardContent className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div className="p-4 rounded-lg bg-muted/50 hover:bg-muted transition-colors cursor-pointer">
+          <div className="p-4 rounded-lg bg-muted/50 hover:bg-muted transition-colors cursor-pointer" onClick={() => navigate(ROUTES.STAFF_BOOKS)}>
             <BookOpen className="h-6 w-6 text-primary mb-2" />
             <p className="font-medium text-sm">Manage Books</p>
             <p className="text-xs text-muted-foreground">Add, edit, or remove books from the catalog.</p>
           </div>
-          <div className="p-4 rounded-lg bg-muted/50 hover:bg-muted transition-colors cursor-pointer">
+          <div className="p-4 rounded-lg bg-muted/50 hover:bg-muted transition-colors cursor-pointer" onClick={() => navigate(ROUTES.STAFF_RENTALS)}>
             <ScrollText className="h-6 w-6 text-blue-400 mb-2" />
             <p className="font-medium text-sm">Process Returns</p>
             <p className="text-xs text-muted-foreground">Mark returned books and update inventory.</p>
           </div>
-          <div className="p-4 rounded-lg bg-muted/50 hover:bg-muted transition-colors cursor-pointer">
+          <div className="p-4 rounded-lg bg-muted/50 hover:bg-muted transition-colors cursor-pointer" onClick={() => navigate(ROUTES.STAFF_RENTALS)}>
             <AlertCircle className="h-6 w-6 text-red-400 mb-2" />
             <p className="font-medium text-sm">View Overdue</p>
             <p className="text-xs text-muted-foreground">Check overdue rentals and follow up.</p>
