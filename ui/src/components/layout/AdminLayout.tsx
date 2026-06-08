@@ -1,13 +1,26 @@
 import { Outlet, useNavigate } from "react-router-dom";
-import { LayoutDashboard, Shield } from "lucide-react";
+import { LayoutDashboard, BookOpen, History, Users, Shield, User, LogOut, UserCircle, Settings } from "lucide-react";
 import { Sidebar } from "./Sidebar";
 import { useAuth } from "@/context/AuthContext";
 import { ROUTES } from "@/lib/constants";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const sidebarItems = [
   { label: "Overview", href: ROUTES.ADMIN, icon: LayoutDashboard },
+  { label: "Books", href: ROUTES.ADMIN_BOOKS, icon: BookOpen },
+  { label: "Rentals", href: ROUTES.ADMIN_RENTALS, icon: History },
+  { label: "Users", href: ROUTES.ADMIN_USERS, icon: Users },
+  { label: "Staff", href: ROUTES.ADMIN_STAFF, icon: Shield },
+  { label: "Profile", href: ROUTES.ADMIN_PROFILE, icon: UserCircle },
+  { label: "Settings", href: ROUTES.ADMIN_CONFIG, icon: Settings },
 ];
 
 export function AdminLayout() {
@@ -17,28 +30,42 @@ export function AdminLayout() {
   return (
     <div className="flex h-screen overflow-hidden">
       <aside className="w-64 shrink-0 hidden md:block">
-        <Sidebar items={sidebarItems} title="Admin Panel" />
+        <Sidebar items={sidebarItems} />
       </aside>
 
-      <div className="flex flex-1 flex-col overflow-hidden bg-black/20 backdrop-blur-sm">
-        <header className="flex h-16 items-center justify-between border-b border-white/10 bg-black/30 px-6 backdrop-blur-md">
-          <div className="flex items-center gap-3">
-            <h1 className="text-lg font-semibold text-foreground">Admin Panel</h1>
-            <Badge variant="default" className="bg-accent text-accent-foreground text-xs border-0">
-              <Shield className="h-3 w-3 mr-1" /> Admin
-            </Badge>
-          </div>
-          <div className="flex items-center gap-4">
-            <Avatar className="h-8 w-8 cursor-pointer ring-2 ring-accent" onClick={() => { logout(); navigate(ROUTES.HOME); }}>
-              <AvatarImage src={state.user?.avatar_url || undefined} />
-              <AvatarFallback className="bg-accent text-accent-foreground">
-                {state.user?.full_name?.charAt(0).toUpperCase() || "A"}
-              </AvatarFallback>
-            </Avatar>
-          </div>
+      <div className="flex flex-1 flex-col overflow-hidden">
+        <header className="flex h-16 items-center justify-between border-b bg-background px-6">
+          <h1 className="text-lg font-semibold">Admin Panel</h1>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <div className="flex items-center gap-3 cursor-pointer">
+                <span className="text-sm text-muted-foreground hidden sm:block">{state.user?.full_name}</span>
+                <Avatar className="h-8 w-8">
+                  <AvatarImage src={state.user?.avatar_url || undefined} />
+                  <AvatarFallback className="bg-primary text-primary-foreground">
+                    {state.user?.full_name?.charAt(0).toUpperCase()}
+                  </AvatarFallback>
+                </Avatar>
+              </div>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuLabel>{state.user?.full_name}</DropdownMenuLabel>
+              <DropdownMenuLabel className="text-xs text-muted-foreground font-normal">
+                {state.user?.email}
+              </DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => navigate(ROUTES.ADMIN_PROFILE)}>
+                <User className="h-4 w-4 mr-2" /> Profile
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => { logout(); navigate(ROUTES.HOME); }}>
+                <LogOut className="h-4 w-4 mr-2" /> Logout
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </header>
 
-        <main className="flex-1 overflow-y-auto p-6 pattern-admin">
+        <main className="flex-1 overflow-y-auto bg-muted/30 p-6">
           <Outlet />
         </main>
       </div>

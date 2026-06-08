@@ -30,6 +30,8 @@ import { UserManage } from "@/pages/manager/UserManage";
 import { Profile } from "@/pages/shared/Profile";
 
 import { AdminDashboard } from "@/pages/admin/Dashboard";
+import { UserRentals } from "@/pages/admin/UserRentals";
+import { ConfigPage } from "@/pages/admin/ConfigPage";
 
 export const router = createBrowserRouter([
   // Public routes
@@ -100,6 +102,7 @@ export const router = createBrowserRouter([
           { path: ROUTES.MANAGER_RENTALS, element: <RentalsManage /> },
           { path: ROUTES.MANAGER_STAFF, element: <StaffManage /> },
           { path: ROUTES.MANAGER_USERS, element: <UserManage /> },
+          { path: ROUTES.MANAGER_USER_RENTALS, element: <UserRentals /> },
         ],
       },
     ],
@@ -113,6 +116,15 @@ export const router = createBrowserRouter([
         element: <AdminLayout />,
         children: [
           { path: ROUTES.ADMIN, element: <AdminDashboard /> },
+          { path: ROUTES.ADMIN_BOOKS, element: <BooksManage /> },
+          { path: ROUTES.ADMIN_BOOKS_NEW, element: <BookCreate /> },
+          { path: ROUTES.ADMIN_BOOKS_EDIT, element: <BookEdit /> },
+          { path: ROUTES.ADMIN_RENTALS, element: <RentalsManage /> },
+          { path: ROUTES.ADMIN_USERS, element: <UserManage /> },
+          { path: ROUTES.ADMIN_STAFF, element: <StaffManage /> },
+          { path: ROUTES.ADMIN_PROFILE, element: <Profile /> },
+          { path: ROUTES.ADMIN_CONFIG, element: <ConfigPage /> },
+          { path: ROUTES.ADMIN_USER_RENTALS, element: <UserRentals /> },
         ],
       },
     ],

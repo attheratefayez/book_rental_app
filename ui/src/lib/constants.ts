@@ -38,9 +38,19 @@ export const ROUTES = {
   MANAGER_RENTALS: "/manager/rentals",
   MANAGER_STAFF: "/manager/staff",
   MANAGER_USERS: "/manager/users",
+  MANAGER_USER_RENTALS: "/manager/users/:userId/rentals",
 
   // Admin
   ADMIN: "/admin",
+  ADMIN_BOOKS: "/admin/books",
+  ADMIN_BOOKS_NEW: "/admin/books/new",
+  ADMIN_BOOKS_EDIT: "/admin/books/:id/edit",
+  ADMIN_RENTALS: "/admin/rentals",
+  ADMIN_USERS: "/admin/users",
+  ADMIN_STAFF: "/admin/staff",
+  ADMIN_PROFILE: "/admin/profile",
+  ADMIN_CONFIG: "/admin/config",
+  ADMIN_USER_RENTALS: "/admin/users/:userId/rentals",
 } as const;
 
 export const ROLE_REDIRECTS: Record<string, string> = {
