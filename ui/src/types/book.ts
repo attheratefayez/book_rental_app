@@ -46,6 +46,7 @@ export interface BookFilters {
   author?: string;
   category?: string;
   available?: boolean;
+  isbn?: string;
   page?: number;
   per_page?: number;
 }
