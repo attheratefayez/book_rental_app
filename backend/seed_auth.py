@@ -7,6 +7,7 @@ from auth_service import service as auth_service_module
 
 USERS = [
     # (email, password, full_name, role)
+    ("admin@bookrental.com", "admin123", "Admin User", "admin"),
     ("manager1@bookrental.com", "admin123", "Alice Manager", "manager"),
     ("manager2@bookrental.com", "admin123", "Bob Manager", "manager"),
     ("staff1@bookrental.com", "staff123", "Carol Staff", "staff"),
@@ -38,6 +39,6 @@ async def seed():
             session.add(user)
             count += 1
         await session.commit()
-        print(f"Seeded {count} users (2 managers, 3 staff).")
+        print(f"Seeded {count} users (1 admin, 2 managers, 3 staff).")
 
 asyncio.run(seed())

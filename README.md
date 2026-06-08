@@ -123,6 +123,7 @@ docker compose start backend
 
 | Email | Password | Role |
 |-------|----------|------|
+| `admin@bookrental.com` | `admin123` | Admin |
 | `manager1@bookrental.com` | `admin123` | Manager |
 | `manager2@bookrental.com` | `admin123` | Manager |
 | `staff1@bookrental.com` | `staff123` | Staff |
