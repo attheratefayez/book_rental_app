@@ -4,6 +4,7 @@ export interface StaffMember {
   full_name: string;
   role: "staff";
   is_verified: boolean;
+  is_suspended: boolean;
   created_at: string;
   managed_by?: string;
 }
