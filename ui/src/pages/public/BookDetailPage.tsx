@@ -1,26 +1,18 @@
 import { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
-import { AlertTriangle, ArrowLeft, Calendar, CheckCircle, Loader2 } from "lucide-react";
+import { useParams, useNavigate, Link } from "react-router-dom";
+import { ArrowLeft, Calendar, CheckCircle, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { getBook } from "@/api/books";
-import { rentBook } from "@/api/rentals";
-import { useAuth } from "@/context/AuthContext";
 import { ROUTES } from "@/lib/constants";
-import { toast } from "@/hooks/use-toast";
 import type { Book } from "@/types/book";
 
 export function BookDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { state } = useAuth();
   const [book, setBook] = useState<Book | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [days, setDays] = useState(7);
-  const [isRenting, setIsRenting] = useState(false);
 
   useEffect(() => {
     if (!id) return;
@@ -29,25 +21,6 @@ export function BookDetailPage() {
       .catch(() => navigate(ROUTES.BOOKS))
       .finally(() => setIsLoading(false));
   }, [id, navigate]);
-
-  const handleRent = async () => {
-    if (!book || !id) return;
-    if (!state.isAuthenticated) {
-      navigate(ROUTES.LOGIN, { state: { from: { pathname: `${ROUTES.BOOKS}/${id}` } } });
-      return;
-    }
-
-    setIsRenting(true);
-    try {
-      await rentBook({ book_id: id, days });
-      toast({ title: "Book rented!", description: `Enjoy reading "${book.title}" for ${days} days.`, variant: "success" });
-      navigate(ROUTES.MY_RENTALS);
-    } catch (err: any) {
-      toast({ title: "Rental failed", description: err.response?.data?.detail || "Something went wrong.", variant: "destructive" });
-    } finally {
-      setIsRenting(false);
-    }
-  };
 
   if (isLoading) {
     return (
@@ -116,39 +89,16 @@ export function BookDetailPage() {
 
               {book.available_copies > 0 ? (
                 <div className="space-y-4">
-                  {state.isAuthenticated && state.user?.is_suspended && (
-                    <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/50 flex items-start gap-2 text-sm">
-                      <AlertTriangle className="h-4 w-4 text-red-400 shrink-0 mt-0.5" />
-                      <span className="text-red-300">Account suspended due to overdue books. Return them to resume renting.</span>
-                    </div>
-                  )}
-
-                  <div className="space-y-2">
-                    <Label htmlFor="days">Rental Duration (days)</Label>
-                    <Input
-                      id="days"
-                      type="number"
-                      min={1}
-                      max={30}
-                      value={days}
-                      onChange={(e) => setDays(Math.min(30, Math.max(1, parseInt(e.target.value) || 1)))}
-                    />
-                    <p className="text-xs text-muted-foreground">Rent for 1 to 30 days</p>
-                  </div>
-
                   <div className="flex items-center gap-2 text-sm text-muted-foreground">
                     <Calendar className="h-4 w-4" />
-                    Due in {days} day{days !== 1 ? "s" : ""}
+                    Visit the kiosk to rent this book
                   </div>
 
-                  <Button
-                    className="w-full"
-                    size="lg"
-                    onClick={handleRent}
-                    disabled={isRenting || (state.isAuthenticated && !!state.user?.is_suspended)}
-                  >
-                    {isRenting ? <Loader2 className="h-5 w-5 animate-spin" /> : state.isAuthenticated ? "Rent Now" : "Login to Rent"}
-                  </Button>
+                  <Link to={`${ROUTES.KIOSK}?book=${id}`}>
+                    <Button className="w-full" size="lg">
+                      Rent at Kiosk
+                    </Button>
+                  </Link>
                 </div>
               ) : (
                 <div className="text-center py-6">
