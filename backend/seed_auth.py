@@ -1,5 +1,4 @@
 import asyncio
-import uuid
 from sqlalchemy import select
 from shared.database import BookRentalModelBase
 from auth_service.models import User

@@ -131,14 +131,20 @@ async def upload_avatar_endpoint(
     filename = f"{user['id']}.{ext}"
     filepath = AVATAR_DIR / filename
 
-    image = Image.open(file.file)
-    image = image.convert("RGB")
-    size = min(image.width, image.height)
-    left = (image.width - size) // 2
-    top = (image.height - size) // 2
-    image = image.crop((left, top, left + size, top + size))
-    image = image.resize((400, 400), Image.LANCZOS)
-    image.save(filepath, "JPEG", quality=90)
+    try:
+        image = Image.open(file.file)
+        image = image.convert("RGB")
+        size = min(image.width, image.height)
+        left = (image.width - size) // 2
+        top = (image.height - size) // 2
+        image = image.crop((left, top, left + size, top + size))
+        image = image.resize((400, 400), Image.LANCZOS)
+        image.save(filepath, "JPEG", quality=90)
+    except Exception:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Failed to process image. The file may be corrupted or invalid.",
+        )
 
     avatar_url = f"/uploads/avatars/{filename}"
     try:

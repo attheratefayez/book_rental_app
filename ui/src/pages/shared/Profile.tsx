@@ -11,7 +11,8 @@ import { toast } from "@/hooks/use-toast";
 
 export function Profile() {
   const { state, refreshUser } = useAuth();
-  const user = state.user!;
+  const user = state.user;
+  if (!user) return null;
 
   const [fullName, setFullName] = useState(user.full_name);
   const [email, setEmail] = useState(user.email);

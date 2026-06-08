@@ -15,9 +15,4 @@ export interface CreateStaffRequest {
   manager_password: string;
 }
 
-export interface UpdateStaffRequest {
-  email?: string;
-  full_name?: string;
-  password?: string;
-  is_verified?: boolean;
-}
+

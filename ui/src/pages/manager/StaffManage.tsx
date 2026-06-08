@@ -93,10 +93,10 @@ export function StaffManage() {
   };
 
   const handleDelete = async (id: string, name: string) => {
-    if (!confirm(`Delete ${name}? This permanently removes their account.`)) return;
+    if (!confirm(`Deactivate ${name}? They can be reactivated later.`)) return;
     try {
       await deactivateStaff(id);
-      toast({ title: "Staff deleted", description: `${name} has been permanently deleted.` });
+      toast({ title: "Staff deactivated", description: `${name} has been deactivated.` });
       fetchStaff();
     } catch {
       toast({ title: "Failed to delete", variant: "destructive" });

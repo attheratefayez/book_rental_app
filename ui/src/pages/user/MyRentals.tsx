@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { getMyRentals } from "@/api/rentals";
 import type { Rental } from "@/types/rental";
+import { toast } from "@/hooks/use-toast";
 
 export function MyRentals() {
   const [rentals, setRentals] = useState<Rental[]>([]);
@@ -12,7 +13,7 @@ export function MyRentals() {
   useEffect(() => {
     getMyRentals()
       .then((res) => setRentals(res.items))
-      .catch(() => {})
+      .catch(() => toast({ title: "Failed to load rentals", variant: "destructive" }))
       .finally(() => setIsLoading(false));
   }, []);
 

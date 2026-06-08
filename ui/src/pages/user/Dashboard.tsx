@@ -10,6 +10,7 @@ import { useAuth } from "@/context/AuthContext";
 import { ROUTES } from "@/lib/constants";
 import type { Rental } from "@/types/rental";
 import type { Book } from "@/types/book";
+import { toast } from "@/hooks/use-toast";
 
 export function UserDashboard() {
   const { state } = useAuth();
@@ -25,7 +26,7 @@ export function UserDashboard() {
         setRentals(rentalsRes.items);
         setRecentBooks(booksRes.items);
       })
-      .catch(() => {});
+      .catch(() => toast({ title: "Failed to load dashboard data", variant: "destructive" }));
   }, []);
 
   const activeRentals = rentals.filter((r) => r.status === "active");

@@ -142,6 +142,7 @@ async def get_user_by_id(user_id: str) -> User | None:
 
 
 async def update_profile(user_id: str, data: dict) -> User:
+    data = dict(data)
     async with async_session_factory() as session:
         user = await session.get(User, user_id)
         if not user:

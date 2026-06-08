@@ -3,6 +3,7 @@ import { BookOpen, ScrollText, TrendingUp, AlertCircle } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getBooks } from "@/api/books";
 import { getAllRentals } from "@/api/rentals";
+import { toast } from "@/hooks/use-toast";
 
 export function StaffDashboard() {
   const [stats, setStats] = useState({ books: 0, rentals: 0, active: 0, overdue: 0 });
@@ -21,7 +22,7 @@ export function StaffDashboard() {
           overdue: rentals.filter((r) => r.status === "overdue").length,
         });
       })
-      .catch(() => {});
+      .catch(() => toast({ title: "Failed to load dashboard", variant: "destructive" }));
   }, []);
 
   const statCards = [

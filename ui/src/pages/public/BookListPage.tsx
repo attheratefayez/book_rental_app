@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { getBooks } from "@/api/books";
 import type { Book, BookFilters } from "@/types/book";
 import { ROUTES } from "@/lib/constants";
+import { toast } from "@/hooks/use-toast";
 
 function BookCover({ coverUrl, title, className = "" }: { coverUrl?: string; title: string; className?: string }) {
   const [showPlaceholder, setShowPlaceholder] = useState(false);
@@ -62,7 +63,7 @@ export function BookListPage() {
         setTotal(res.total);
         setPage(res.page);
       })
-      .catch(() => {})
+      .catch(() => toast({ title: "Failed to load books", variant: "destructive" }))
       .finally(() => setIsLoading(false));
   }, [searchParams]);
 

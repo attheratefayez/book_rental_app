@@ -7,7 +7,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { getAllRentals, returnBook } from "@/api/rentals";
 import { toast } from "@/hooks/use-toast";
-import type { Rental } from "@/types/rental";
+import type { Rental, RentalFilters } from "@/types/rental";
 
 export function RentalsManage() {
   const [rentals, setRentals] = useState<Rental[]>([]);
@@ -17,12 +17,12 @@ export function RentalsManage() {
 
   const fetchRentals = () => {
     setIsLoading(true);
-    const filters: any = {};
-    if (statusFilter && statusFilter !== "all") filters.status = statusFilter;
+    const filters: RentalFilters = {};
+    if (statusFilter && statusFilter !== "all") filters.status = statusFilter as Rental["status"];
 
     getAllRentals(filters)
       .then((res) => setRentals(res.items))
-      .catch(() => {})
+      .catch(() => toast({ title: "Failed to load rentals", variant: "destructive" }))
       .finally(() => setIsLoading(false));
   };
 

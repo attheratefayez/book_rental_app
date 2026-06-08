@@ -1,5 +1,4 @@
 import asyncio
-import json
 import logging
 
 from notification_service.email_provider import ConsoleEmailProvider

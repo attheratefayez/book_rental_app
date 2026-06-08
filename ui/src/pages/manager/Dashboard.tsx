@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getBooks } from "@/api/books";
 import { getAllRentals } from "@/api/rentals";
 import { getStaffList } from "@/api/staff";
+import { toast } from "@/hooks/use-toast";
 
 export function ManagerDashboard() {
   const [stats, setStats] = useState({
@@ -30,7 +31,7 @@ export function ManagerDashboard() {
           staff: Array.isArray(staffList) ? staffList.length : 0,
         });
       })
-      .catch(() => {});
+      .catch(() => toast({ title: "Failed to load dashboard", variant: "destructive" }));
   }, []);
 
   const statCards = [

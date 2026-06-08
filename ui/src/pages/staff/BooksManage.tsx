@@ -31,7 +31,7 @@ export function BooksManage() {
         setBooks(res.items);
         setTotal(res.total);
       })
-      .catch(() => {})
+      .catch(() => toast({ title: "Failed to load books", variant: "destructive" }))
       .finally(() => setIsLoading(false));
   };
 

@@ -99,7 +99,9 @@ async def create_book(data: dict, user_id: str):
 
 async def update_book(book_id: str, data: dict):
     async with async_session_factory() as session:
-        result = await session.execute(select(Book).where(Book.id == book_id))
+        result = await session.execute(
+            select(Book).where(Book.id == book_id, Book.is_active == True)
+        )
         book = result.scalar_one_or_none()
         if not book:
             return None
@@ -139,7 +141,9 @@ async def update_book(book_id: str, data: dict):
 
 async def delete_book(book_id: str) -> str | None:
     async with async_session_factory() as session:
-        result = await session.execute(select(Book).where(Book.id == book_id))
+        result = await session.execute(
+            select(Book).where(Book.id == book_id, Book.is_active == True)
+        )
         book = result.scalar_one_or_none()
         if not book:
             return None
